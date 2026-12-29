@@ -4,15 +4,15 @@ use anyhow::{Context, Result};
 use bytes::Bytes;
 use futures::SinkExt;
 use http::HeaderValue;
-use http_body_util::{combinators::UnsyncBoxBody, BodyExt, Collected};
+use http_body_util::{BodyExt, Collected};
 use wasmtime::component::{Component, Linker, ResourceTable};
 use wasmtime::{Config, Engine, Store};
-use wasmtime_wasi::{TrappableError, WasiCtx, WasiCtxBuilder, WasiCtxView, WasiView};
+use wasmtime_wasi::{WasiCtx, WasiCtxBuilder, WasiCtxView, WasiView};
 use wasmtime_wasi_http::p3::bindings::http::types::ErrorCode;
-use wasmtime_wasi_http::p3::{
-    Request, RequestOptions, WasiHttpCtxView, WasiHttpHooks, WasiHttpView,
+use wasmtime_wasi_http::p3::Request;
+use wasmtime_wasi_http::{
+    Error, RequestOptions, WasiBody, WasiHttpCtx, WasiHttpCtxView, WasiHttpHooks, WasiHttpView,
 };
-use wasmtime_wasi_http::{DEFAULT_FORBIDDEN_HEADERS, WasiHttpCtx};
 
 #[tokio::main]
 async fn main() -> Result<()> {
@@ -28,7 +28,7 @@ async fn main() -> Result<()> {
 async fn test_http_echo(component_path: &str) -> Result<()> {
     let body = b"Hello from the HTTP P3 runner!";
 
-    let (mut body_tx, body_rx) = futures::channel::mpsc::channel::<Result<_, ErrorCode>>(1);
+    let (mut body_tx, body_rx) = futures::channel::mpsc::channel::<Result<_, Error>>(1);
 
     let request = http::Request::builder()
         .uri("http://localhost/")
@@ -71,7 +71,7 @@ async fn test_http_echo(component_path: &str) -> Result<()> {
     Ok(())
 }
 
-async fn run_http<E: Into<ErrorCode> + 'static>(
+async fn run_http<E: Into<Error> + 'static>(
     component_filename: &str,
     req: http::Request<impl http_body::Body<Data = Bytes, Error = E> + Send + Sync + 'static>,
 ) -> Result<Result<http::Response<Collected<Bytes>>, Option<ErrorCode>>> {
@@ -93,7 +93,7 @@ async fn run_http<E: Into<ErrorCode> + 'static>(
     )
     .await?;
 
-    let (req, io) = Request::from_http(req);
+    let (req, io) = Request::from_http(store.data_mut().http().hooks, req);
     store
         .run_concurrent(async |store| {
             let (res, ()) = tokio::try_join!(
@@ -155,31 +155,26 @@ impl WasiHttpView for Ctx {
 struct DefaultHttpHooks;
 
 impl WasiHttpHooks for DefaultHttpHooks {
-    fn is_forbidden_header(&mut self, name: &http::header::HeaderName) -> bool {
-        DEFAULT_FORBIDDEN_HEADERS.contains(name)
-    }
-
     fn send_request(
         &mut self,
-        _request: http::Request<UnsyncBoxBody<Bytes, ErrorCode>>,
+        _request: http::Request<WasiBody>,
         _options: Option<RequestOptions>,
-        _fut: Box<dyn Future<Output = Result<(), ErrorCode>> + Send>,
+        _fut: Box<dyn Future<Output = Result<(), Error>> + Send>,
     ) -> Box<
         dyn Future<
             Output = Result<
                 (
-                    http::Response<UnsyncBoxBody<Bytes, ErrorCode>>,
-                    Box<dyn Future<Output = Result<(), ErrorCode>> + Send>,
+                    http::Response<WasiBody>,
+                    Box<dyn Future<Output = Result<(), Error>> + Send>,
                 ),
-                TrappableError<ErrorCode>,
+                Error,
             >,
         > + Send,
     > {
         Box::new(async {
-            Err(ErrorCode::InternalError(Some(
+            Err(Error::InternalError(Some(
                 "outbound HTTP not supported".into(),
-            ))
-            .into())
+            )))
         })
     }
 }
