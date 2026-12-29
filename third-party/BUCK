@@ -68,18 +68,18 @@ alias(
 )
 
 http_archive(
-    name = "anyhow-1.0.102.crate",
-    sha256 = "7f202df86484c868dbad7eaa557ef785d5c66295e41b460ef922eca0723b842c",
-    strip_prefix = "anyhow-1.0.102",
-    urls = ["https://static.crates.io/crates/anyhow/1.0.102/download"],
+    name = "anyhow-1.0.105.crate",
+    sha256 = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902",
+    strip_prefix = "anyhow-1.0.105",
+    urls = ["https://static.crates.io/crates/anyhow/1.0.105/download"],
     visibility = [],
 )
 
 cargo.rust_library(
     name = "anyhow-1",
-    srcs = [":anyhow-1.0.102.crate"],
+    srcs = [":anyhow-1.0.105.crate"],
     crate = "anyhow",
-    crate_root = "anyhow-1.0.102.crate/src/lib.rs",
+    crate_root = "anyhow-1.0.105.crate/src/lib.rs",
     edition = "2021",
     features = [
         "default",
@@ -231,76 +231,18 @@ cargo.rust_library(
 )
 
 http_archive(
-    name = "cap-fs-ext-3.4.5.crate",
-    sha256 = "d5528f85b1e134ae811704e41ef80930f56e795923f866813255bc342cc20654",
-    strip_prefix = "cap-fs-ext-3.4.5",
-    urls = ["https://static.crates.io/crates/cap-fs-ext/3.4.5/download"],
+    name = "cap-primitives-4.0.3.crate",
+    sha256 = "8b5f74729fd2f44701d1a8eb47e906cdb3ccd9ec0f02baad85a744b791940b18",
+    strip_prefix = "cap-primitives-4.0.3",
+    urls = ["https://static.crates.io/crates/cap-primitives/4.0.3/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "cap-fs-ext-3",
-    srcs = [":cap-fs-ext-3.4.5.crate"],
-    crate = "cap_fs_ext",
-    crate_root = "cap-fs-ext-3.4.5.crate/src/lib.rs",
-    edition = "2021",
-    features = [
-        "cap-std",
-        "default",
-        "std",
-    ],
-    platform = {
-        "windows-gnu": dict(
-            deps = [":windows-sys-0.59"],
-        ),
-        "windows-msvc": dict(
-            deps = [":windows-sys-0.59"],
-        ),
-    },
-    visibility = [],
-    deps = [
-        ":cap-primitives-3",
-        ":cap-std-3",
-        ":io-lifetimes-2",
-    ],
-)
-
-http_archive(
-    name = "cap-net-ext-3.4.5.crate",
-    sha256 = "20a158160765c6a7d0d8c072a53d772e4cb243f38b04bfcf6b4939cfbe7482e7",
-    strip_prefix = "cap-net-ext-3.4.5",
-    urls = ["https://static.crates.io/crates/cap-net-ext/3.4.5/download"],
-    visibility = [],
-)
-
-cargo.rust_library(
-    name = "cap-net-ext-3",
-    srcs = [":cap-net-ext-3.4.5.crate"],
-    crate = "cap_net_ext",
-    crate_root = "cap-net-ext-3.4.5.crate/src/lib.rs",
-    edition = "2021",
-    visibility = [],
-    deps = [
-        ":cap-primitives-3",
-        ":cap-std-3",
-        ":rustix-1",
-        ":smallvec-1",
-    ],
-)
-
-http_archive(
-    name = "cap-primitives-3.4.5.crate",
-    sha256 = "b6cf3aea8a5081171859ef57bc1606b1df6999df4f1110f8eef68b30098d1d3a",
-    strip_prefix = "cap-primitives-3.4.5",
-    urls = ["https://static.crates.io/crates/cap-primitives/3.4.5/download"],
-    visibility = [],
-)
-
-cargo.rust_library(
-    name = "cap-primitives-3",
-    srcs = [":cap-primitives-3.4.5.crate"],
+    name = "cap-primitives-4",
+    srcs = [":cap-primitives-4.0.3.crate"],
     crate = "cap_primitives",
-    crate_root = "cap-primitives-3.4.5.crate/src/lib.rs",
+    crate_root = "cap-primitives-4.0.3.crate/src/lib.rs",
     edition = "2021",
     platform = {
         "linux-arm64": dict(
@@ -326,13 +268,13 @@ cargo.rust_library(
         ),
         "windows-gnu": dict(
             deps = [
-                ":windows-sys-0.59",
+                ":windows-sys-0.61",
                 ":winx-0.36",
             ],
         ),
         "windows-msvc": dict(
             deps = [
-                ":windows-sys-0.59",
+                ":windows-sys-0.61",
                 ":winx-0.36",
             ],
         ),
@@ -341,101 +283,10 @@ cargo.rust_library(
     deps = [
         ":ambient-authority-0.0.2",
         ":fs-set-times-0.20",
-        ":io-extras-0.18",
-        ":io-lifetimes-2",
+        ":io-extras-0.19",
+        ":io-lifetimes-3",
         ":ipnet-2",
         ":maybe-owned-0.3",
-    ],
-)
-
-http_archive(
-    name = "cap-std-3.4.5.crate",
-    sha256 = "b6dc3090992a735d23219de5c204927163d922f42f575a0189b005c62d37549a",
-    strip_prefix = "cap-std-3.4.5",
-    urls = ["https://static.crates.io/crates/cap-std/3.4.5/download"],
-    visibility = [],
-)
-
-cargo.rust_library(
-    name = "cap-std-3",
-    srcs = [":cap-std-3.4.5.crate"],
-    crate = "cap_std",
-    crate_root = "cap-std-3.4.5.crate/src/lib.rs",
-    edition = "2021",
-    features = ["default"],
-    platform = {
-        "linux-arm64": dict(
-            deps = [":rustix-1"],
-        ),
-        "linux-x86_64": dict(
-            deps = [":rustix-1"],
-        ),
-        "macos": dict(
-            deps = [":rustix-1"],
-        ),
-        "macos-arm64": dict(
-            deps = [":rustix-1"],
-        ),
-        "wasi-wasm32": dict(
-            deps = [":rustix-1"],
-        ),
-    },
-    visibility = [],
-    deps = [
-        ":cap-primitives-3",
-        ":io-extras-0.18",
-        ":io-lifetimes-2",
-    ],
-)
-
-http_archive(
-    name = "cap-time-ext-3.4.5.crate",
-    sha256 = "def102506ce40c11710a9b16e614af0cde8e76ae51b1f48c04b8d79f4b671a80",
-    strip_prefix = "cap-time-ext-3.4.5",
-    urls = ["https://static.crates.io/crates/cap-time-ext/3.4.5/download"],
-    visibility = [],
-)
-
-cargo.rust_library(
-    name = "cap-time-ext-3",
-    srcs = [":cap-time-ext-3.4.5.crate"],
-    crate = "cap_time_ext",
-    crate_root = "cap-time-ext-3.4.5.crate/src/lib.rs",
-    edition = "2021",
-    platform = {
-        "linux-arm64": dict(
-            deps = [":rustix-1"],
-        ),
-        "linux-x86_64": dict(
-            deps = [":rustix-1"],
-        ),
-        "macos": dict(
-            deps = [":rustix-1"],
-        ),
-        "macos-arm64": dict(
-            deps = [":rustix-1"],
-        ),
-        "wasi-wasm32": dict(
-            deps = [":rustix-1"],
-        ),
-        "windows-gnu": dict(
-            deps = [
-                ":once_cell-1",
-                ":winx-0.36",
-            ],
-        ),
-        "windows-msvc": dict(
-            deps = [
-                ":once_cell-1",
-                ":winx-0.36",
-            ],
-        ),
-    },
-    visibility = [],
-    deps = [
-        ":ambient-authority-0.0.2",
-        ":cap-primitives-3",
-        ":iana-time-zone-0.1",
     ],
 )
 
@@ -532,27 +383,6 @@ cargo.rust_library(
 )
 
 http_archive(
-    name = "core-foundation-sys-0.8.7.crate",
-    sha256 = "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b",
-    strip_prefix = "core-foundation-sys-0.8.7",
-    urls = ["https://static.crates.io/crates/core-foundation-sys/0.8.7/download"],
-    visibility = [],
-)
-
-cargo.rust_library(
-    name = "core-foundation-sys-0.8",
-    srcs = [":core-foundation-sys-0.8.7.crate"],
-    crate = "core_foundation_sys",
-    crate_root = "core-foundation-sys-0.8.7.crate/src/lib.rs",
-    edition = "2018",
-    features = [
-        "default",
-        "link",
-    ],
-    visibility = [],
-)
-
-http_archive(
     name = "cpufeatures-0.2.17.crate",
     sha256 = "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
     strip_prefix = "cpufeatures-0.2.17",
@@ -595,99 +425,99 @@ cargo.rust_library(
 )
 
 http_archive(
-    name = "cranelift-assembler-x64-0.133.0.crate",
-    sha256 = "715783c05f20985a5dfe6bfdccbfcb146cb44bfd8f6ff1d09526c3bf442fdac5",
-    strip_prefix = "cranelift-assembler-x64-0.133.0",
-    urls = ["https://static.crates.io/crates/cranelift-assembler-x64/0.133.0/download"],
+    name = "cranelift-assembler-x64-0.135.12.crate",
+    sha256 = "3e47c69ebe7c131d863ea4c02108172896eda698e6c6860209d87bf99a2ab9b6",
+    strip_prefix = "cranelift-assembler-x64-0.135.12",
+    urls = ["https://static.crates.io/crates/cranelift-assembler-x64/0.135.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "cranelift-assembler-x64-0.133",
-    srcs = [":cranelift-assembler-x64-0.133.0.crate"],
+    name = "cranelift-assembler-x64-0.135",
+    srcs = [":cranelift-assembler-x64-0.135.12.crate"],
     crate = "cranelift_assembler_x64",
-    crate_root = "cranelift-assembler-x64-0.133.0.crate/src/lib.rs",
+    crate_root = "cranelift-assembler-x64-0.135.12.crate/src/lib.rs",
     edition = "2024",
     env = {
-        "OUT_DIR": "$(location :cranelift-assembler-x64-0.133-build-script-run[out_dir])",
+        "OUT_DIR": "$(location :cranelift-assembler-x64-0.135-build-script-run[out_dir])",
     },
-    rustc_flags = ["@$(location :cranelift-assembler-x64-0.133-build-script-run[rustc_flags])"],
+    rustc_flags = ["@$(location :cranelift-assembler-x64-0.135-build-script-run[rustc_flags])"],
     visibility = [],
 )
 
 cargo.rust_binary(
-    name = "cranelift-assembler-x64-0.133-build-script-build",
-    srcs = [":cranelift-assembler-x64-0.133.0.crate"],
+    name = "cranelift-assembler-x64-0.135-build-script-build",
+    srcs = [":cranelift-assembler-x64-0.135.12.crate"],
     crate = "build_script_build",
-    crate_root = "cranelift-assembler-x64-0.133.0.crate/build.rs",
+    crate_root = "cranelift-assembler-x64-0.135.12.crate/build.rs",
     edition = "2024",
     visibility = [],
-    deps = [":cranelift-assembler-x64-meta-0.133"],
+    deps = [":cranelift-assembler-x64-meta-0.135"],
 )
 
 buildscript_run(
-    name = "cranelift-assembler-x64-0.133-build-script-run",
+    name = "cranelift-assembler-x64-0.135-build-script-run",
     package_name = "cranelift-assembler-x64",
-    buildscript_rule = ":cranelift-assembler-x64-0.133-build-script-build",
-    version = "0.133.0",
+    buildscript_rule = ":cranelift-assembler-x64-0.135-build-script-build",
+    version = "0.135.12",
 )
 
 http_archive(
-    name = "cranelift-assembler-x64-meta-0.133.0.crate",
-    sha256 = "4c3da5a783f2b72af39ab98c1bf3157e081511e1febeafe550d71a4d0ba75f66",
-    strip_prefix = "cranelift-assembler-x64-meta-0.133.0",
-    urls = ["https://static.crates.io/crates/cranelift-assembler-x64-meta/0.133.0/download"],
+    name = "cranelift-assembler-x64-meta-0.135.12.crate",
+    sha256 = "4454f050afe9e7ffed5e8ccd672fed5a5a1ed1b23276f0c67d24387321ad65d2",
+    strip_prefix = "cranelift-assembler-x64-meta-0.135.12",
+    urls = ["https://static.crates.io/crates/cranelift-assembler-x64-meta/0.135.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "cranelift-assembler-x64-meta-0.133",
-    srcs = [":cranelift-assembler-x64-meta-0.133.0.crate"],
+    name = "cranelift-assembler-x64-meta-0.135",
+    srcs = [":cranelift-assembler-x64-meta-0.135.12.crate"],
     crate = "cranelift_assembler_x64_meta",
-    crate_root = "cranelift-assembler-x64-meta-0.133.0.crate/src/lib.rs",
+    crate_root = "cranelift-assembler-x64-meta-0.135.12.crate/src/lib.rs",
     edition = "2024",
     visibility = [],
-    deps = [":cranelift-srcgen-0.133"],
+    deps = [":cranelift-srcgen-0.135"],
 )
 
 http_archive(
-    name = "cranelift-bforest-0.133.0.crate",
-    sha256 = "8e2e9b7adf77fa02204d4d523ae4f171b6591c2632b030865336335c7d7b420e",
-    strip_prefix = "cranelift-bforest-0.133.0",
-    urls = ["https://static.crates.io/crates/cranelift-bforest/0.133.0/download"],
+    name = "cranelift-bforest-0.135.12.crate",
+    sha256 = "dc448af2ea4634a6e0d19ff215c4bc0b8d3aec00de085666b1ae0ee83337de29",
+    strip_prefix = "cranelift-bforest-0.135.12",
+    urls = ["https://static.crates.io/crates/cranelift-bforest/0.135.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "cranelift-bforest-0.133",
-    srcs = [":cranelift-bforest-0.133.0.crate"],
+    name = "cranelift-bforest-0.135",
+    srcs = [":cranelift-bforest-0.135.12.crate"],
     crate = "cranelift_bforest",
-    crate_root = "cranelift-bforest-0.133.0.crate/src/lib.rs",
+    crate_root = "cranelift-bforest-0.135.12.crate/src/lib.rs",
     edition = "2024",
     named_deps = {
-        "wasmtime_core": ":wasmtime-internal-core-46",
+        "wasmtime_core": ":wasmtime-internal-core-48",
     },
     visibility = [],
-    deps = [":cranelift-entity-0.133"],
+    deps = [":cranelift-entity-0.135"],
 )
 
 http_archive(
-    name = "cranelift-bitset-0.133.0.crate",
-    sha256 = "90f09d9f397eae612ac15becf0e0b2165d2232003f4f2a1549572a724d1c48c5",
-    strip_prefix = "cranelift-bitset-0.133.0",
-    urls = ["https://static.crates.io/crates/cranelift-bitset/0.133.0/download"],
+    name = "cranelift-bitset-0.135.12.crate",
+    sha256 = "78d480b52a97ad8f60578acb36a9dcefad5c4210bd333ab19ab7dbff7b6867d7",
+    strip_prefix = "cranelift-bitset-0.135.12",
+    urls = ["https://static.crates.io/crates/cranelift-bitset/0.135.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "cranelift-bitset-0.133",
-    srcs = [":cranelift-bitset-0.133.0.crate"],
+    name = "cranelift-bitset-0.135",
+    srcs = [":cranelift-bitset-0.135.12.crate"],
     crate = "cranelift_bitset",
-    crate_root = "cranelift-bitset-0.133.0.crate/src/lib.rs",
+    crate_root = "cranelift-bitset-0.135.12.crate/src/lib.rs",
     edition = "2024",
     features = ["enable-serde"],
     named_deps = {
-        "wasmtime_core": ":wasmtime-internal-core-46",
+        "wasmtime_core": ":wasmtime-internal-core-48",
     },
     visibility = [],
     deps = [
@@ -697,21 +527,21 @@ cargo.rust_library(
 )
 
 http_archive(
-    name = "cranelift-codegen-0.133.0.crate",
-    sha256 = "5e004cf1270abc82f7b9fb32d1a9d73a1cc0d5a0215b97db8c32658748e78b01",
-    strip_prefix = "cranelift-codegen-0.133.0",
-    urls = ["https://static.crates.io/crates/cranelift-codegen/0.133.0/download"],
+    name = "cranelift-codegen-0.135.12.crate",
+    sha256 = "ca5b89a8078de3fa58ec882dd8d4551e814dcc51bc39fe591632a0cf094a3e45",
+    strip_prefix = "cranelift-codegen-0.135.12",
+    urls = ["https://static.crates.io/crates/cranelift-codegen/0.135.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "cranelift-codegen-0.133",
-    srcs = [":cranelift-codegen-0.133.0.crate"],
+    name = "cranelift-codegen-0.135",
+    srcs = [":cranelift-codegen-0.135.12.crate"],
     crate = "cranelift_codegen",
-    crate_root = "cranelift-codegen-0.133.0.crate/src/lib.rs",
+    crate_root = "cranelift-codegen-0.135.12.crate/src/lib.rs",
     edition = "2024",
     env = {
-        "OUT_DIR": "$(location :cranelift-codegen-0.133-build-script-run[out_dir])",
+        "OUT_DIR": "$(location :cranelift-codegen-0.135-build-script-run[out_dir])",
     },
     features = [
         "enable-serde",
@@ -728,24 +558,24 @@ cargo.rust_library(
         "unwind",
     ],
     named_deps = {
-        "wasmtime_core": ":wasmtime-internal-core-46",
+        "wasmtime_core": ":wasmtime-internal-core-48",
     },
-    rustc_flags = ["@$(location :cranelift-codegen-0.133-build-script-run[rustc_flags])"],
+    rustc_flags = ["@$(location :cranelift-codegen-0.135-build-script-run[rustc_flags])"],
     visibility = [],
     deps = [
         ":bumpalo-3",
-        ":cranelift-assembler-x64-0.133",
-        ":cranelift-bforest-0.133",
-        ":cranelift-bitset-0.133",
-        ":cranelift-codegen-shared-0.133",
-        ":cranelift-control-0.133",
-        ":cranelift-entity-0.133",
+        ":cranelift-assembler-x64-0.135",
+        ":cranelift-bforest-0.135",
+        ":cranelift-bitset-0.135",
+        ":cranelift-codegen-shared-0.135",
+        ":cranelift-control-0.135",
+        ":cranelift-entity-0.135",
         ":gimli-0.33",
         ":hashbrown-0.17",
         ":libm-0.2",
         ":log-0.4",
         ":postcard-1",
-        ":pulley-interpreter-46",
+        ":pulley-interpreter-48",
         ":regalloc2-0.15",
         ":rustc-hash-2",
         ":serde-1",
@@ -757,10 +587,10 @@ cargo.rust_library(
 )
 
 cargo.rust_binary(
-    name = "cranelift-codegen-0.133-build-script-build",
-    srcs = [":cranelift-codegen-0.133.0.crate"],
+    name = "cranelift-codegen-0.135-build-script-build",
+    srcs = [":cranelift-codegen-0.135.12.crate"],
     crate = "build_script_build",
-    crate_root = "cranelift-codegen-0.133.0.crate/build.rs",
+    crate_root = "cranelift-codegen-0.135.12.crate/build.rs",
     edition = "2024",
     features = [
         "enable-serde",
@@ -778,15 +608,15 @@ cargo.rust_binary(
     ],
     visibility = [],
     deps = [
-        ":cranelift-codegen-meta-0.133",
-        ":cranelift-isle-0.133",
+        ":cranelift-codegen-meta-0.135",
+        ":cranelift-isle-0.135",
     ],
 )
 
 buildscript_run(
-    name = "cranelift-codegen-0.133-build-script-run",
+    name = "cranelift-codegen-0.135-build-script-run",
     package_name = "cranelift-codegen",
-    buildscript_rule = ":cranelift-codegen-0.133-build-script-build",
+    buildscript_rule = ":cranelift-codegen-0.135-build-script-build",
     features = [
         "enable-serde",
         "gimli",
@@ -801,81 +631,81 @@ buildscript_run(
         "timing",
         "unwind",
     ],
-    version = "0.133.0",
+    version = "0.135.12",
 )
 
 http_archive(
-    name = "cranelift-codegen-meta-0.133.0.crate",
-    sha256 = "04f32034641f96b123e4fdb5666e726d9f252e222638fc8fdd905b4ff18c3c4e",
-    strip_prefix = "cranelift-codegen-meta-0.133.0",
-    urls = ["https://static.crates.io/crates/cranelift-codegen-meta/0.133.0/download"],
+    name = "cranelift-codegen-meta-0.135.12.crate",
+    sha256 = "fc0def693bc925b30d4348b910cf9ed2004f5dfa70247d5304097bcd92f39a7e",
+    strip_prefix = "cranelift-codegen-meta-0.135.12",
+    urls = ["https://static.crates.io/crates/cranelift-codegen-meta/0.135.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "cranelift-codegen-meta-0.133",
-    srcs = [":cranelift-codegen-meta-0.133.0.crate"],
+    name = "cranelift-codegen-meta-0.135",
+    srcs = [":cranelift-codegen-meta-0.135.12.crate"],
     crate = "cranelift_codegen_meta",
-    crate_root = "cranelift-codegen-meta-0.133.0.crate/src/lib.rs",
+    crate_root = "cranelift-codegen-meta-0.135.12.crate/src/lib.rs",
     edition = "2024",
     features = ["pulley"],
     visibility = [],
     deps = [
-        ":cranelift-assembler-x64-meta-0.133",
-        ":cranelift-codegen-shared-0.133",
-        ":cranelift-srcgen-0.133",
+        ":cranelift-assembler-x64-meta-0.135",
+        ":cranelift-codegen-shared-0.135",
+        ":cranelift-srcgen-0.135",
         ":heck-0.5",
-        ":pulley-interpreter-46",
+        ":pulley-interpreter-48",
     ],
 )
 
 http_archive(
-    name = "cranelift-codegen-shared-0.133.0.crate",
-    sha256 = "746566ae868b0e87a89206b3856350886a4fc2e078ce6485bec2ea6727c31685",
-    strip_prefix = "cranelift-codegen-shared-0.133.0",
-    urls = ["https://static.crates.io/crates/cranelift-codegen-shared/0.133.0/download"],
+    name = "cranelift-codegen-shared-0.135.12.crate",
+    sha256 = "bd40b8bc093a0e602e96007dfb922d667030a750244dbb090f9eb04016f5d476",
+    strip_prefix = "cranelift-codegen-shared-0.135.12",
+    urls = ["https://static.crates.io/crates/cranelift-codegen-shared/0.135.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "cranelift-codegen-shared-0.133",
-    srcs = [":cranelift-codegen-shared-0.133.0.crate"],
+    name = "cranelift-codegen-shared-0.135",
+    srcs = [":cranelift-codegen-shared-0.135.12.crate"],
     crate = "cranelift_codegen_shared",
-    crate_root = "cranelift-codegen-shared-0.133.0.crate/src/lib.rs",
+    crate_root = "cranelift-codegen-shared-0.135.12.crate/src/lib.rs",
     edition = "2024",
     env = {
         "CARGO_BIN_NAME": "cranelift_codegen_shared",
         "CARGO_CRATE_NAME": "cranelift_codegen_shared",
-        "CARGO_MANIFEST_DIR": "cranelift-codegen-shared-0.133.0.crate",
+        "CARGO_MANIFEST_DIR": "cranelift-codegen-shared-0.135.12.crate",
         "CARGO_PKG_AUTHORS": "The Cranelift Project Developers",
         "CARGO_PKG_DESCRIPTION": "For code shared between cranelift-codegen-meta and cranelift-codegen",
         "CARGO_PKG_HOMEPAGE": "",
         "CARGO_PKG_NAME": "cranelift-codegen-shared",
         "CARGO_PKG_README": "README.md",
         "CARGO_PKG_REPOSITORY": "https://github.com/bytecodealliance/wasmtime",
-        "CARGO_PKG_RUST_VERSION": "1.94.0",
-        "CARGO_PKG_VERSION": "0.133.0",
+        "CARGO_PKG_RUST_VERSION": "1.95.0",
+        "CARGO_PKG_VERSION": "0.135.12",
         "CARGO_PKG_VERSION_MAJOR": "0",
-        "CARGO_PKG_VERSION_MINOR": "133",
-        "CARGO_PKG_VERSION_PATCH": "0",
+        "CARGO_PKG_VERSION_MINOR": "135",
+        "CARGO_PKG_VERSION_PATCH": "12",
         "CARGO_PKG_VERSION_PRE": "",
     },
     visibility = [],
 )
 
 http_archive(
-    name = "cranelift-control-0.133.0.crate",
-    sha256 = "def01ab5cd08a1be551d4bc96adc6af91f89138c4f81d0a60fdf3b9f82272703",
-    strip_prefix = "cranelift-control-0.133.0",
-    urls = ["https://static.crates.io/crates/cranelift-control/0.133.0/download"],
+    name = "cranelift-control-0.135.12.crate",
+    sha256 = "6f433530f5a1d466da7c142745460ca58730157b621d854e3b6e5362024b6961",
+    strip_prefix = "cranelift-control-0.135.12",
+    urls = ["https://static.crates.io/crates/cranelift-control/0.135.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "cranelift-control-0.133",
-    srcs = [":cranelift-control-0.133.0.crate"],
+    name = "cranelift-control-0.135",
+    srcs = [":cranelift-control-0.135.12.crate"],
     crate = "cranelift_control",
-    crate_root = "cranelift-control-0.133.0.crate/src/lib.rs",
+    crate_root = "cranelift-control-0.135.12.crate/src/lib.rs",
     edition = "2024",
     features = ["fuzz"],
     visibility = [],
@@ -883,18 +713,18 @@ cargo.rust_library(
 )
 
 http_archive(
-    name = "cranelift-entity-0.133.0.crate",
-    sha256 = "341d5e1e071320505ebbc8194a8eb61fa94394b1ed93ba3cbec3be5fa1c3c1ce",
-    strip_prefix = "cranelift-entity-0.133.0",
-    urls = ["https://static.crates.io/crates/cranelift-entity/0.133.0/download"],
+    name = "cranelift-entity-0.135.12.crate",
+    sha256 = "8b55458bd6a0f6d43089074f08414fd4e95db6c972e649827d14f2f080fb4a0b",
+    strip_prefix = "cranelift-entity-0.135.12",
+    urls = ["https://static.crates.io/crates/cranelift-entity/0.135.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "cranelift-entity-0.133",
-    srcs = [":cranelift-entity-0.133.0.crate"],
+    name = "cranelift-entity-0.135",
+    srcs = [":cranelift-entity-0.135.12.crate"],
     crate = "cranelift_entity",
-    crate_root = "cranelift-entity-0.133.0.crate/src/lib.rs",
+    crate_root = "cranelift-entity-0.135.12.crate/src/lib.rs",
     edition = "2024",
     features = [
         "enable-serde",
@@ -902,45 +732,45 @@ cargo.rust_library(
         "serde_derive",
     ],
     named_deps = {
-        "wasmtime_core": ":wasmtime-internal-core-46",
+        "wasmtime_core": ":wasmtime-internal-core-48",
     },
     visibility = [],
     deps = [
-        ":cranelift-bitset-0.133",
+        ":cranelift-bitset-0.135",
         ":serde-1",
         ":serde_derive-1",
     ],
 )
 
 http_archive(
-    name = "cranelift-frontend-0.133.0.crate",
-    sha256 = "97c6f3e2419ecb54a5503994d35421554c5e487d0493bc86ea96907bab51fd29",
-    strip_prefix = "cranelift-frontend-0.133.0",
-    urls = ["https://static.crates.io/crates/cranelift-frontend/0.133.0/download"],
+    name = "cranelift-frontend-0.135.12.crate",
+    sha256 = "95b138b51457996134cb62ec8c13dd678e65a8d9e5d6ab537002356deddf2c6d",
+    strip_prefix = "cranelift-frontend-0.135.12",
+    urls = ["https://static.crates.io/crates/cranelift-frontend/0.135.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "cranelift-frontend-0.133",
-    srcs = [":cranelift-frontend-0.133.0.crate"],
+    name = "cranelift-frontend-0.135",
+    srcs = [":cranelift-frontend-0.135.12.crate"],
     crate = "cranelift_frontend",
-    crate_root = "cranelift-frontend-0.133.0.crate/src/lib.rs",
+    crate_root = "cranelift-frontend-0.135.12.crate/src/lib.rs",
     edition = "2024",
     env = {
         "CARGO_BIN_NAME": "cranelift_frontend",
         "CARGO_CRATE_NAME": "cranelift_frontend",
-        "CARGO_MANIFEST_DIR": "cranelift-frontend-0.133.0.crate",
+        "CARGO_MANIFEST_DIR": "cranelift-frontend-0.135.12.crate",
         "CARGO_PKG_AUTHORS": "The Cranelift Project Developers",
         "CARGO_PKG_DESCRIPTION": "Cranelift IR builder helper",
         "CARGO_PKG_HOMEPAGE": "",
         "CARGO_PKG_NAME": "cranelift-frontend",
         "CARGO_PKG_README": "README.md",
         "CARGO_PKG_REPOSITORY": "https://github.com/bytecodealliance/wasmtime",
-        "CARGO_PKG_RUST_VERSION": "1.94.0",
-        "CARGO_PKG_VERSION": "0.133.0",
+        "CARGO_PKG_RUST_VERSION": "1.95.0",
+        "CARGO_PKG_VERSION": "0.135.12",
         "CARGO_PKG_VERSION_MAJOR": "0",
-        "CARGO_PKG_VERSION_MINOR": "133",
-        "CARGO_PKG_VERSION_PATCH": "0",
+        "CARGO_PKG_VERSION_MINOR": "135",
+        "CARGO_PKG_VERSION_PATCH": "12",
         "CARGO_PKG_VERSION_PRE": "",
     },
     features = [
@@ -949,7 +779,7 @@ cargo.rust_library(
     ],
     visibility = [],
     deps = [
-        ":cranelift-codegen-0.133",
+        ":cranelift-codegen-0.135",
         ":hashbrown-0.17",
         ":log-0.4",
         ":smallvec-1",
@@ -958,74 +788,74 @@ cargo.rust_library(
 )
 
 http_archive(
-    name = "cranelift-isle-0.133.0.crate",
-    sha256 = "21aa47a5e0b1e9fb2c9348459088d5dbb872ebe17781ada1270d8364c7e73257",
-    strip_prefix = "cranelift-isle-0.133.0",
-    urls = ["https://static.crates.io/crates/cranelift-isle/0.133.0/download"],
+    name = "cranelift-isle-0.135.12.crate",
+    sha256 = "761b38e5b617b726eab7bd6227a284c001ace6c47f131acce135a3cf26810eac",
+    strip_prefix = "cranelift-isle-0.135.12",
+    urls = ["https://static.crates.io/crates/cranelift-isle/0.135.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "cranelift-isle-0.133",
-    srcs = [":cranelift-isle-0.133.0.crate"],
+    name = "cranelift-isle-0.135",
+    srcs = [":cranelift-isle-0.135.12.crate"],
     crate = "cranelift_isle",
-    crate_root = "cranelift-isle-0.133.0.crate/src/lib.rs",
+    crate_root = "cranelift-isle-0.135.12.crate/src/lib.rs",
     edition = "2024",
     env = {
-        "OUT_DIR": "$(location :cranelift-isle-0.133-build-script-run[out_dir])",
+        "OUT_DIR": "$(location :cranelift-isle-0.135-build-script-run[out_dir])",
     },
     features = ["default"],
-    rustc_flags = ["@$(location :cranelift-isle-0.133-build-script-run[rustc_flags])"],
+    rustc_flags = ["@$(location :cranelift-isle-0.135-build-script-run[rustc_flags])"],
     visibility = [],
 )
 
 cargo.rust_binary(
-    name = "cranelift-isle-0.133-build-script-build",
-    srcs = [":cranelift-isle-0.133.0.crate"],
+    name = "cranelift-isle-0.135-build-script-build",
+    srcs = [":cranelift-isle-0.135.12.crate"],
     crate = "build_script_build",
-    crate_root = "cranelift-isle-0.133.0.crate/build.rs",
+    crate_root = "cranelift-isle-0.135.12.crate/build.rs",
     edition = "2024",
     features = ["default"],
     visibility = [],
 )
 
 buildscript_run(
-    name = "cranelift-isle-0.133-build-script-run",
+    name = "cranelift-isle-0.135-build-script-run",
     package_name = "cranelift-isle",
-    buildscript_rule = ":cranelift-isle-0.133-build-script-build",
+    buildscript_rule = ":cranelift-isle-0.135-build-script-build",
     features = ["default"],
-    version = "0.133.0",
+    version = "0.135.12",
 )
 
 http_archive(
-    name = "cranelift-native-0.133.0.crate",
-    sha256 = "c3054a03ac285b170662ec9530602b01cd394a7428cd753b48d9cae51f05249a",
-    strip_prefix = "cranelift-native-0.133.0",
-    urls = ["https://static.crates.io/crates/cranelift-native/0.133.0/download"],
+    name = "cranelift-native-0.135.12.crate",
+    sha256 = "e701ba99a01df8c36f594cd800487c508944f19607d20fd6f6c5049db6ca0e49",
+    strip_prefix = "cranelift-native-0.135.12",
+    urls = ["https://static.crates.io/crates/cranelift-native/0.135.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "cranelift-native-0.133",
-    srcs = [":cranelift-native-0.133.0.crate"],
+    name = "cranelift-native-0.135",
+    srcs = [":cranelift-native-0.135.12.crate"],
     crate = "cranelift_native",
-    crate_root = "cranelift-native-0.133.0.crate/src/lib.rs",
+    crate_root = "cranelift-native-0.135.12.crate/src/lib.rs",
     edition = "2024",
     env = {
         "CARGO_BIN_NAME": "cranelift_native",
         "CARGO_CRATE_NAME": "cranelift_native",
-        "CARGO_MANIFEST_DIR": "cranelift-native-0.133.0.crate",
+        "CARGO_MANIFEST_DIR": "cranelift-native-0.135.12.crate",
         "CARGO_PKG_AUTHORS": "The Cranelift Project Developers",
         "CARGO_PKG_DESCRIPTION": "Support for targeting the host with Cranelift",
         "CARGO_PKG_HOMEPAGE": "",
         "CARGO_PKG_NAME": "cranelift-native",
         "CARGO_PKG_README": "README.md",
         "CARGO_PKG_REPOSITORY": "https://github.com/bytecodealliance/wasmtime",
-        "CARGO_PKG_RUST_VERSION": "1.94.0",
-        "CARGO_PKG_VERSION": "0.133.0",
+        "CARGO_PKG_RUST_VERSION": "1.95.0",
+        "CARGO_PKG_VERSION": "0.135.12",
         "CARGO_PKG_VERSION_MAJOR": "0",
-        "CARGO_PKG_VERSION_MINOR": "133",
-        "CARGO_PKG_VERSION_PATCH": "0",
+        "CARGO_PKG_VERSION_MINOR": "135",
+        "CARGO_PKG_VERSION_PATCH": "12",
         "CARGO_PKG_VERSION_PRE": "",
     },
     features = [
@@ -1034,24 +864,24 @@ cargo.rust_library(
     ],
     visibility = [],
     deps = [
-        ":cranelift-codegen-0.133",
+        ":cranelift-codegen-0.135",
         ":target-lexicon-0.13",
     ],
 )
 
 http_archive(
-    name = "cranelift-srcgen-0.133.0.crate",
-    sha256 = "fd2498406acfcfd39c69078af187154ac8dcd31d3082888b258deb2a4fd0ecf4",
-    strip_prefix = "cranelift-srcgen-0.133.0",
-    urls = ["https://static.crates.io/crates/cranelift-srcgen/0.133.0/download"],
+    name = "cranelift-srcgen-0.135.12.crate",
+    sha256 = "8c69d2f8978c83c433dd156570a5511469bd0df0d70767fee51322c3a838c0b5",
+    strip_prefix = "cranelift-srcgen-0.135.12",
+    urls = ["https://static.crates.io/crates/cranelift-srcgen/0.135.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "cranelift-srcgen-0.133",
-    srcs = [":cranelift-srcgen-0.133.0.crate"],
+    name = "cranelift-srcgen-0.135",
+    srcs = [":cranelift-srcgen-0.135.12.crate"],
     crate = "cranelift_srcgen",
-    crate_root = "cranelift-srcgen-0.133.0.crate/src/lib.rs",
+    crate_root = "cranelift-srcgen-0.135.12.crate/src/lib.rs",
     edition = "2024",
     visibility = [],
 )
@@ -1777,18 +1607,18 @@ alias(
 )
 
 http_archive(
-    name = "http-1.4.2.crate",
-    sha256 = "6970f50e31d6fc17d3fa27329444bfa74e196cf62e95052a3f6fee181dba6425",
-    strip_prefix = "http-1.4.2",
-    urls = ["https://static.crates.io/crates/http/1.4.2/download"],
+    name = "http-1.6.0.crate",
+    sha256 = "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05",
+    strip_prefix = "http-1.6.0",
+    urls = ["https://static.crates.io/crates/http/1.6.0/download"],
     visibility = [],
 )
 
 cargo.rust_library(
     name = "http-1",
-    srcs = [":http-1.4.2.crate"],
+    srcs = [":http-1.6.0.crate"],
     crate = "http",
-    crate_root = "http-1.4.2.crate/src/lib.rs",
+    crate_root = "http-1.6.0.crate/src/lib.rs",
     edition = "2021",
     features = [
         "default",
@@ -1936,37 +1766,6 @@ cargo.rust_library(
         ":tokio-1",
         ":want-0.3",
     ],
-)
-
-http_archive(
-    name = "iana-time-zone-0.1.65.crate",
-    sha256 = "e31bc9ad994ba00e440a8aa5c9ef0ec67d5cb5e5cb0cc7f8b744a35b389cc470",
-    strip_prefix = "iana-time-zone-0.1.65",
-    urls = ["https://static.crates.io/crates/iana-time-zone/0.1.65/download"],
-    visibility = [],
-)
-
-cargo.rust_library(
-    name = "iana-time-zone-0.1",
-    srcs = [":iana-time-zone-0.1.65.crate"],
-    crate = "iana_time_zone",
-    crate_root = "iana-time-zone-0.1.65.crate/src/lib.rs",
-    edition = "2021",
-    platform = {
-        "macos": dict(
-            deps = [":core-foundation-sys-0.8"],
-        ),
-        "macos-arm64": dict(
-            deps = [":core-foundation-sys-0.8"],
-        ),
-        "windows-gnu": dict(
-            deps = [":windows-core-0.62"],
-        ),
-        "windows-msvc": dict(
-            deps = [":windows-core-0.62"],
-        ),
-    },
-    visibility = [],
 )
 
 http_archive(
@@ -2225,30 +2024,30 @@ cargo.rust_library(
 )
 
 http_archive(
-    name = "io-extras-0.18.4.crate",
-    sha256 = "2285ddfe3054097ef4b2fe909ef8c3bcd1ea52a8f0d274416caebeef39f04a65",
-    strip_prefix = "io-extras-0.18.4",
-    urls = ["https://static.crates.io/crates/io-extras/0.18.4/download"],
+    name = "io-extras-0.19.1.crate",
+    sha256 = "174362052ac8354d7e0c8be593872c476f204f83e6c4987d9ba760a3d801de26",
+    strip_prefix = "io-extras-0.19.1",
+    urls = ["https://static.crates.io/crates/io-extras/0.19.1/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "io-extras-0.18",
-    srcs = [":io-extras-0.18.4.crate"],
+    name = "io-extras-0.19",
+    srcs = [":io-extras-0.19.1.crate"],
     crate = "io_extras",
-    crate_root = "io-extras-0.18.4.crate/src/lib.rs",
+    crate_root = "io-extras-0.19.1.crate/src/lib.rs",
     edition = "2021",
     features = ["default"],
     platform = {
         "windows-gnu": dict(
-            deps = [":windows-sys-0.59"],
+            deps = [":windows-sys-0.61"],
         ),
         "windows-msvc": dict(
-            deps = [":windows-sys-0.59"],
+            deps = [":windows-sys-0.61"],
         ),
     },
     visibility = [],
-    deps = [":io-lifetimes-2"],
+    deps = [":io-lifetimes-3"],
 )
 
 http_archive(
@@ -2264,6 +2063,23 @@ cargo.rust_library(
     srcs = [":io-lifetimes-2.0.4.crate"],
     crate = "io_lifetimes",
     crate_root = "io-lifetimes-2.0.4.crate/src/lib.rs",
+    edition = "2021",
+    visibility = [],
+)
+
+http_archive(
+    name = "io-lifetimes-3.0.2.crate",
+    sha256 = "b28156deaa5fb6c0f06c23351eefb194a4bc8e3a0e934c3cb13ff8496aa30481",
+    strip_prefix = "io-lifetimes-3.0.2",
+    urls = ["https://static.crates.io/crates/io-lifetimes/3.0.2/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "io-lifetimes-3",
+    srcs = [":io-lifetimes-3.0.2.crate"],
+    crate = "io_lifetimes",
+    crate_root = "io-lifetimes-3.0.2.crate/src/lib.rs",
     edition = "2021",
     features = ["default"],
     visibility = [],
@@ -2805,18 +2621,18 @@ cargo.rust_library(
 )
 
 http_archive(
-    name = "pulley-interpreter-46.0.0.crate",
-    sha256 = "047bda68096e5f290619ce037b7c3fa352d11f08edf0fce3030c351adc0f8ec0",
-    strip_prefix = "pulley-interpreter-46.0.0",
-    urls = ["https://static.crates.io/crates/pulley-interpreter/46.0.0/download"],
+    name = "pulley-interpreter-48.0.12.crate",
+    sha256 = "4d19ab9d89d196b3b1d827935fcfef565f8e010db15ebcb405da56808e3d44cc",
+    strip_prefix = "pulley-interpreter-48.0.12",
+    urls = ["https://static.crates.io/crates/pulley-interpreter/48.0.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "pulley-interpreter-46",
-    srcs = [":pulley-interpreter-46.0.0.crate"],
+    name = "pulley-interpreter-48",
+    srcs = [":pulley-interpreter-48.0.12.crate"],
     crate = "pulley_interpreter",
-    crate_root = "pulley-interpreter-46.0.0.crate/src/lib.rs",
+    crate_root = "pulley-interpreter-48.0.12.crate/src/lib.rs",
     edition = "2024",
     features = [
         "decode",
@@ -2826,29 +2642,29 @@ cargo.rust_library(
         "std",
     ],
     named_deps = {
-        "wasmtime_core": ":wasmtime-internal-core-46",
+        "wasmtime_core": ":wasmtime-internal-core-48",
     },
     visibility = [],
     deps = [
-        ":cranelift-bitset-0.133",
+        ":cranelift-bitset-0.135",
         ":log-0.4",
-        ":pulley-macros-46",
+        ":pulley-macros-48",
     ],
 )
 
 http_archive(
-    name = "pulley-macros-46.0.0.crate",
-    sha256 = "83258a9bcc97d3fb15bf4e1c43bc2cc85c718e3563a697f145f245e651f2828f",
-    strip_prefix = "pulley-macros-46.0.0",
-    urls = ["https://static.crates.io/crates/pulley-macros/46.0.0/download"],
+    name = "pulley-macros-48.0.12.crate",
+    sha256 = "acd57f6e57043853f0dc346bd15bc561eb08e0900e72f533a383871974328a34",
+    strip_prefix = "pulley-macros-48.0.12",
+    urls = ["https://static.crates.io/crates/pulley-macros/48.0.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "pulley-macros-46",
-    srcs = [":pulley-macros-46.0.0.crate"],
+    name = "pulley-macros-48",
+    srcs = [":pulley-macros-48.0.12.crate"],
     crate = "pulley_macros",
-    crate_root = "pulley-macros-46.0.0.crate/src/lib.rs",
+    crate_root = "pulley-macros-48.0.12.crate/src/lib.rs",
     edition = "2024",
     proc_macro = True,
     visibility = [],
@@ -2928,18 +2744,18 @@ cargo.rust_library(
 )
 
 http_archive(
-    name = "regalloc2-0.15.1.crate",
-    sha256 = "de2c52737737f8609e94f975dee22854a2d5c125772d4b1cf292120f4d45c186",
-    strip_prefix = "regalloc2-0.15.1",
-    urls = ["https://static.crates.io/crates/regalloc2/0.15.1/download"],
+    name = "regalloc2-0.15.4.crate",
+    sha256 = "f96f9aafc8017a29aac9910047746450f7379d9e9bb9c7dae1cf6ff925aac4e0",
+    strip_prefix = "regalloc2-0.15.4",
+    urls = ["https://static.crates.io/crates/regalloc2/0.15.4/download"],
     visibility = [],
 )
 
 cargo.rust_library(
     name = "regalloc2-0.15",
-    srcs = [":regalloc2-0.15.1.crate"],
+    srcs = [":regalloc2-0.15.4.crate"],
     crate = "regalloc2",
-    crate_root = "regalloc2-0.15.1.crate/src/lib.rs",
+    crate_root = "regalloc2-0.15.4.crate/src/lib.rs",
     edition = "2018",
     features = [
         "checker",
@@ -3121,7 +2937,6 @@ cargo.rust_library(
     features = [
         "alloc",
         "default",
-        "net",
         "std",
     ],
     platform = {
@@ -3130,6 +2945,7 @@ cargo.rust_library(
                 "event",
                 "fs",
                 "mm",
+                "net",
                 "param",
                 "process",
                 "termios",
@@ -3142,6 +2958,7 @@ cargo.rust_library(
                 "event",
                 "fs",
                 "mm",
+                "net",
                 "param",
                 "process",
                 "termios",
@@ -3154,6 +2971,7 @@ cargo.rust_library(
                 "event",
                 "fs",
                 "mm",
+                "net",
                 "param",
                 "process",
                 "termios",
@@ -3169,6 +2987,7 @@ cargo.rust_library(
                 "event",
                 "fs",
                 "mm",
+                "net",
                 "param",
                 "process",
                 "termios",
@@ -3192,14 +3011,20 @@ cargo.rust_library(
             deps = [":libc-0.2"],
         ),
         "windows-gnu": dict(
-            features = ["event"],
+            features = [
+                "event",
+                "net",
+            ],
             named_deps = {
                 "libc_errno": ":errno-0.3",
             },
             deps = [":windows-sys-0.61"],
         ),
         "windows-msvc": dict(
-            features = ["event"],
+            features = [
+                "event",
+                "net",
+            ],
             named_deps = {
                 "libc_errno": ":errno-0.3",
             },
@@ -3220,7 +3045,6 @@ cargo.rust_binary(
     features = [
         "alloc",
         "default",
-        "net",
         "std",
     ],
     platform = {
@@ -3229,6 +3053,7 @@ cargo.rust_binary(
                 "event",
                 "fs",
                 "mm",
+                "net",
                 "param",
                 "process",
                 "termios",
@@ -3240,6 +3065,7 @@ cargo.rust_binary(
                 "event",
                 "fs",
                 "mm",
+                "net",
                 "param",
                 "process",
                 "termios",
@@ -3251,6 +3077,7 @@ cargo.rust_binary(
                 "event",
                 "fs",
                 "mm",
+                "net",
                 "param",
                 "process",
                 "termios",
@@ -3262,6 +3089,7 @@ cargo.rust_binary(
                 "event",
                 "fs",
                 "mm",
+                "net",
                 "param",
                 "process",
                 "termios",
@@ -3277,10 +3105,16 @@ cargo.rust_binary(
             ],
         ),
         "windows-gnu": dict(
-            features = ["event"],
+            features = [
+                "event",
+                "net",
+            ],
         ),
         "windows-msvc": dict(
-            features = ["event"],
+            features = [
+                "event",
+                "net",
+            ],
         ),
     },
     visibility = [],
@@ -3293,7 +3127,6 @@ buildscript_run(
     features = [
         "alloc",
         "default",
-        "net",
         "std",
     ],
     platform = {
@@ -3302,6 +3135,7 @@ buildscript_run(
                 "event",
                 "fs",
                 "mm",
+                "net",
                 "param",
                 "process",
                 "termios",
@@ -3313,6 +3147,7 @@ buildscript_run(
                 "event",
                 "fs",
                 "mm",
+                "net",
                 "param",
                 "process",
                 "termios",
@@ -3324,6 +3159,7 @@ buildscript_run(
                 "event",
                 "fs",
                 "mm",
+                "net",
                 "param",
                 "process",
                 "termios",
@@ -3335,6 +3171,7 @@ buildscript_run(
                 "event",
                 "fs",
                 "mm",
+                "net",
                 "param",
                 "process",
                 "termios",
@@ -3350,10 +3187,16 @@ buildscript_run(
             ],
         ),
         "windows-gnu": dict(
-            features = ["event"],
+            features = [
+                "event",
+                "net",
+            ],
         ),
         "windows-msvc": dict(
-            features = ["event"],
+            features = [
+                "event",
+                "net",
+            ],
         ),
     },
     version = "1.1.4",
@@ -3398,7 +3241,10 @@ cargo.rust_library(
     crate = "semver",
     crate_root = "semver-1.0.28.crate/src/lib.rs",
     edition = "2021",
-    features = ["serde"],
+    features = [
+        "serde",
+        "std",
+    ],
     named_deps = {
         "serde": ":serde_core-1",
     },
@@ -4479,7 +4325,6 @@ cargo.rust_library(
     edition = "2024",
     features = [
         "component-model",
-        "default",
         "std",
         "wasmparser",
     ],
@@ -4487,6 +4332,33 @@ cargo.rust_library(
     deps = [
         ":leb128fmt-0.1",
         ":wasmparser-0.251",
+    ],
+)
+
+http_archive(
+    name = "wasm-encoder-0.254.2.crate",
+    sha256 = "ebaca0b540bdb15d195ff34fb23074255948708b8916a11a339ba4513dc61906",
+    strip_prefix = "wasm-encoder-0.254.2",
+    urls = ["https://static.crates.io/crates/wasm-encoder/0.254.2/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "wasm-encoder-0.254",
+    srcs = [":wasm-encoder-0.254.2.crate"],
+    crate = "wasm_encoder",
+    crate_root = "wasm-encoder-0.254.2.crate/src/lib.rs",
+    edition = "2024",
+    features = [
+        "component-model",
+        "default",
+        "std",
+        "wasmparser",
+    ],
+    visibility = [],
+    deps = [
+        ":leb128fmt-0.1",
+        ":wasmparser-0.254",
     ],
 )
 
@@ -4514,6 +4386,29 @@ cargo.rust_library(
 )
 
 http_archive(
+    name = "wasm-metadata-0.254.2.crate",
+    sha256 = "5d1880dd9a848aa68f387966256c34ad49abb4607e3cfa35720d2723d0591cd3",
+    strip_prefix = "wasm-metadata-0.254.2",
+    urls = ["https://static.crates.io/crates/wasm-metadata/0.254.2/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "wasm-metadata-0.254",
+    srcs = [":wasm-metadata-0.254.2.crate"],
+    crate = "wasm_metadata",
+    crate_root = "wasm-metadata-0.254.2.crate/src/lib.rs",
+    edition = "2024",
+    visibility = [],
+    deps = [
+        ":anyhow-1",
+        ":indexmap-2",
+        ":wasm-encoder-0.254",
+        ":wasmparser-0.254",
+    ],
+)
+
+http_archive(
     name = "wasmparser-0.251.0.crate",
     sha256 = "437970b35b1a85cfde9c74b2398352d8d653f3bd8e3a3db0c063ea8f5b4b36ff",
     strip_prefix = "wasmparser-0.251.0",
@@ -4526,6 +4421,37 @@ cargo.rust_library(
     srcs = [":wasmparser-0.251.0.crate"],
     crate = "wasmparser",
     crate_root = "wasmparser-0.251.0.crate/src/lib.rs",
+    edition = "2024",
+    features = [
+        "component-model",
+        "features",
+        "hash-collections",
+        "simd",
+        "std",
+        "validate",
+    ],
+    visibility = [],
+    deps = [
+        ":bitflags-2",
+        ":hashbrown-0.17",
+        ":indexmap-2",
+        ":semver-1",
+    ],
+)
+
+http_archive(
+    name = "wasmparser-0.254.2.crate",
+    sha256 = "c5ff8685b587722894b6f25958fc608d315b93b8d23647bfb567664e7006d757",
+    strip_prefix = "wasmparser-0.254.2",
+    urls = ["https://static.crates.io/crates/wasmparser/0.254.2/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "wasmparser-0.254",
+    srcs = [":wasmparser-0.254.2.crate"],
+    crate = "wasmparser",
+    crate_root = "wasmparser-0.254.2.crate/src/lib.rs",
     edition = "2024",
     features = [
         "component-model",
@@ -4547,18 +4473,18 @@ cargo.rust_library(
 )
 
 http_archive(
-    name = "wasmprinter-0.251.0.crate",
-    sha256 = "8798c1a699bd25648b6708eefe94d97c6f9891febb94b42cca1f7a4b086ea64e",
-    strip_prefix = "wasmprinter-0.251.0",
-    urls = ["https://static.crates.io/crates/wasmprinter/0.251.0/download"],
+    name = "wasmprinter-0.254.2.crate",
+    sha256 = "8b03c8f270f3f384f70f42869b5ff7f6253fe4f0aa8590f7edd332c1943e5f51",
+    strip_prefix = "wasmprinter-0.254.2",
+    urls = ["https://static.crates.io/crates/wasmprinter/0.254.2/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "wasmprinter-0.251",
-    srcs = [":wasmprinter-0.251.0.crate"],
+    name = "wasmprinter-0.254",
+    srcs = [":wasmprinter-0.254.2.crate"],
     crate = "wasmprinter",
-    crate_root = "wasmprinter-0.251.0.crate/src/lib.rs",
+    crate_root = "wasmprinter-0.254.2.crate/src/lib.rs",
     edition = "2024",
     features = [
         "component-model",
@@ -4569,36 +4495,36 @@ cargo.rust_library(
     deps = [
         ":anyhow-1",
         ":termcolor-1",
-        ":wasmparser-0.251",
+        ":wasmparser-0.254",
     ],
 )
 
 alias(
     name = "wasmtime",
-    actual = ":wasmtime-46",
+    actual = ":wasmtime-48",
     visibility = ["PUBLIC"],
 )
 
 http_archive(
-    name = "wasmtime-46.0.0.crate",
-    sha256 = "08dd5caf09eda1d523261a0dd421a54e3bb165cf6f5b02c82327e712d49e3cf4",
-    strip_prefix = "wasmtime-46.0.0",
-    urls = ["https://static.crates.io/crates/wasmtime/46.0.0/download"],
+    name = "wasmtime-48.0.12.crate",
+    sha256 = "b3899b4efc95957811d57dd6ea9ed6d8aec57d34d62bccefa2fd2bc9c80f4d3b",
+    strip_prefix = "wasmtime-48.0.12",
+    urls = ["https://static.crates.io/crates/wasmtime/48.0.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "wasmtime-46",
-    srcs = [":wasmtime-46.0.0.crate"],
+    name = "wasmtime-48",
+    srcs = [":wasmtime-48.0.12.crate"],
     crate = "wasmtime",
-    crate_root = "wasmtime-46.0.0.crate/src/lib.rs",
+    crate_root = "wasmtime-48.0.12.crate/src/lib.rs",
     edition = "2024",
     env = {
-        "CARGO_PKG_VERSION": "46.0.0",
-        "CARGO_PKG_VERSION_MAJOR": "46",
+        "CARGO_PKG_VERSION": "48.0.12",
+        "CARGO_PKG_VERSION_MAJOR": "48",
         "CARGO_PKG_VERSION_MINOR": "0",
-        "CARGO_PKG_VERSION_PATCH": "0",
-        "OUT_DIR": "$(location :wasmtime-46-build-script-run[out_dir])",
+        "CARGO_PKG_VERSION_PATCH": "12",
+        "OUT_DIR": "$(location :wasmtime-48-build-script-run[out_dir])",
     },
     features = [
         "anyhow",
@@ -4613,14 +4539,14 @@ cargo.rust_library(
         "wasmtime-jit-icache-coherence",
     ],
     named_deps = {
-        "wasmtime_component_macro": ":wasmtime-internal-component-macro-46",
-        "wasmtime_component_util": ":wasmtime-internal-component-util-46",
-        "wasmtime_core": ":wasmtime-internal-core-46",
-        "wasmtime_cranelift": ":wasmtime-internal-cranelift-46",
-        "wasmtime_fiber": ":wasmtime-internal-fiber-46",
-        "wasmtime_jit_icache_coherence": ":wasmtime-internal-jit-icache-coherence-46",
-        "wasmtime_unwinder": ":wasmtime-internal-unwinder-46",
-        "wasmtime_versioned_export_macros": ":wasmtime-internal-versioned-export-macros-46",
+        "wasmtime_component_macro": ":wasmtime-internal-component-macro-48",
+        "wasmtime_component_util": ":wasmtime-internal-component-util-48",
+        "wasmtime_core": ":wasmtime-internal-core-48",
+        "wasmtime_cranelift": ":wasmtime-internal-cranelift-48",
+        "wasmtime_fiber": ":wasmtime-internal-fiber-48",
+        "wasmtime_jit_icache_coherence": ":wasmtime-internal-jit-icache-coherence-48",
+        "wasmtime_unwinder": ":wasmtime-internal-unwinder-48",
+        "wasmtime_versioned_export_macros": ":wasmtime-internal-versioned-export-macros-48",
     },
     platform = {
         "linux-arm64": dict(
@@ -4654,14 +4580,13 @@ cargo.rust_library(
             deps = [":windows-sys-0.61"],
         ),
     },
-    rustc_flags = ["@$(location :wasmtime-46-build-script-run[rustc_flags])"],
+    rustc_flags = ["@$(location :wasmtime-48-build-script-run[rustc_flags])"],
     visibility = [],
     deps = [
         ":async-trait-0.1",
         ":bitflags-2",
         ":bumpalo-3",
         ":bytes-1",
-        ":cfg-if-1",
         ":encoding_rs-0.8",
         ":futures-0.3",
         ":libc-0.2",
@@ -4669,28 +4594,28 @@ cargo.rust_library(
         ":object-0.39",
         ":once_cell-1",
         ":postcard-1",
-        ":pulley-interpreter-46",
+        ":pulley-interpreter-48",
         ":semver-1",
         ":serde-1",
         ":serde_derive-1",
         ":smallvec-1",
         ":target-lexicon-0.13",
-        ":wasmparser-0.251",
-        ":wasmtime-environ-46",
+        ":wasmparser-0.254",
+        ":wasmtime-environ-48",
     ],
 )
 
 cargo.rust_binary(
-    name = "wasmtime-46-build-script-build",
-    srcs = [":wasmtime-46.0.0.crate"],
+    name = "wasmtime-48-build-script-build",
+    srcs = [":wasmtime-48.0.12.crate"],
     crate = "build_script_build",
-    crate_root = "wasmtime-46.0.0.crate/build.rs",
+    crate_root = "wasmtime-48.0.12.crate/build.rs",
     edition = "2024",
     env = {
-        "CARGO_PKG_VERSION": "46.0.0",
-        "CARGO_PKG_VERSION_MAJOR": "46",
+        "CARGO_PKG_VERSION": "48.0.12",
+        "CARGO_PKG_VERSION_MAJOR": "48",
         "CARGO_PKG_VERSION_MINOR": "0",
-        "CARGO_PKG_VERSION_PATCH": "0",
+        "CARGO_PKG_VERSION_PATCH": "12",
     },
     features = [
         "anyhow",
@@ -4705,20 +4630,20 @@ cargo.rust_binary(
         "wasmtime-jit-icache-coherence",
     ],
     named_deps = {
-        "wasmtime_versioned_export_macros": ":wasmtime-internal-versioned-export-macros-46",
+        "wasmtime_versioned_export_macros": ":wasmtime-internal-versioned-export-macros-48",
     },
     visibility = [],
     deps = [":cc-1"],
 )
 
 buildscript_run(
-    name = "wasmtime-46-build-script-run",
+    name = "wasmtime-48-build-script-run",
     package_name = "wasmtime",
-    buildscript_rule = ":wasmtime-46-build-script-build",
+    buildscript_rule = ":wasmtime-48-build-script-build",
     env = {
-        "CARGO_PKG_VERSION_MAJOR": "46",
+        "CARGO_PKG_VERSION_MAJOR": "48",
         "CARGO_PKG_VERSION_MINOR": "0",
-        "CARGO_PKG_VERSION_PATCH": "0",
+        "CARGO_PKG_VERSION_PATCH": "12",
         "OPT_LEVEL": "3",
     },
     features = [
@@ -4735,38 +4660,38 @@ buildscript_run(
     ],
     rustc_link_lib = True,
     rustc_link_search = True,
-    version = "46.0.0",
+    version = "48.0.12",
 )
 
 http_archive(
-    name = "wasmtime-environ-46.0.0.crate",
-    sha256 = "a1f3aa689689cf295568aa4d24ab636579fb3b36dfa7cea35020d87064fc88ec",
-    strip_prefix = "wasmtime-environ-46.0.0",
-    urls = ["https://static.crates.io/crates/wasmtime-environ/46.0.0/download"],
+    name = "wasmtime-environ-48.0.12.crate",
+    sha256 = "83a724270b937068f2221b13de8d18af85a3d59768dba927658da8cb40431d04",
+    strip_prefix = "wasmtime-environ-48.0.12",
+    urls = ["https://static.crates.io/crates/wasmtime-environ/48.0.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "wasmtime-environ-46",
-    srcs = [":wasmtime-environ-46.0.0.crate"],
+    name = "wasmtime-environ-48",
+    srcs = [":wasmtime-environ-48.0.12.crate"],
     crate = "wasmtime_environ",
-    crate_root = "wasmtime-environ-46.0.0.crate/src/lib.rs",
+    crate_root = "wasmtime-environ-48.0.12.crate/src/lib.rs",
     edition = "2024",
     env = {
         "CARGO_BIN_NAME": "wasmtime_environ",
         "CARGO_CRATE_NAME": "wasmtime_environ",
-        "CARGO_MANIFEST_DIR": "wasmtime-environ-46.0.0.crate",
+        "CARGO_MANIFEST_DIR": "wasmtime-environ-48.0.12.crate",
         "CARGO_PKG_AUTHORS": "The Wasmtime Project Developers",
         "CARGO_PKG_DESCRIPTION": "Standalone environment support for WebAssembly code in Cranelift",
         "CARGO_PKG_HOMEPAGE": "",
         "CARGO_PKG_NAME": "wasmtime-environ",
         "CARGO_PKG_README": "",
         "CARGO_PKG_REPOSITORY": "https://github.com/bytecodealliance/wasmtime",
-        "CARGO_PKG_RUST_VERSION": "1.94.0",
-        "CARGO_PKG_VERSION": "46.0.0",
-        "CARGO_PKG_VERSION_MAJOR": "46",
+        "CARGO_PKG_RUST_VERSION": "1.95.0",
+        "CARGO_PKG_VERSION": "48.0.12",
+        "CARGO_PKG_VERSION_MAJOR": "48",
         "CARGO_PKG_VERSION_MINOR": "0",
-        "CARGO_PKG_VERSION_PATCH": "0",
+        "CARGO_PKG_VERSION_PATCH": "12",
         "CARGO_PKG_VERSION_PRE": "",
     },
     features = [
@@ -4782,15 +4707,15 @@ cargo.rust_library(
         "threads",
     ],
     named_deps = {
-        "wasmtime_component_util": ":wasmtime-internal-component-util-46",
-        "wasmtime_core": ":wasmtime-internal-core-46",
+        "wasmtime_component_util": ":wasmtime-internal-component-util-48",
+        "wasmtime_core": ":wasmtime-internal-core-48",
     },
     visibility = [],
     deps = [
         ":anyhow-1",
-        ":cranelift-bforest-0.133",
-        ":cranelift-bitset-0.133",
-        ":cranelift-entity-0.133",
+        ":cranelift-bforest-0.135",
+        ":cranelift-bitset-0.135",
+        ":cranelift-entity-0.135",
         ":gimli-0.33",
         ":hashbrown-0.17",
         ":indexmap-2",
@@ -4803,85 +4728,85 @@ cargo.rust_library(
         ":sha2-0.10",
         ":smallvec-1",
         ":target-lexicon-0.13",
-        ":wasm-encoder-0.251",
-        ":wasmparser-0.251",
-        ":wasmprinter-0.251",
+        ":wasm-encoder-0.254",
+        ":wasmparser-0.254",
+        ":wasmprinter-0.254",
     ],
 )
 
 http_archive(
-    name = "wasmtime-internal-component-macro-46.0.0.crate",
-    sha256 = "de4451ab437d7b2d41e637a4379e87ff76aeeb051236064dcc75c1855714ee58",
-    strip_prefix = "wasmtime-internal-component-macro-46.0.0",
-    urls = ["https://static.crates.io/crates/wasmtime-internal-component-macro/46.0.0/download"],
+    name = "wasmtime-internal-component-macro-48.0.12.crate",
+    sha256 = "1013efc41b90993495a331ae926c9a27ff054cd62019d740a07f52ab1bea32d0",
+    strip_prefix = "wasmtime-internal-component-macro-48.0.12",
+    urls = ["https://static.crates.io/crates/wasmtime-internal-component-macro/48.0.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "wasmtime-internal-component-macro-46",
-    srcs = [":wasmtime-internal-component-macro-46.0.0.crate"],
+    name = "wasmtime-internal-component-macro-48",
+    srcs = [":wasmtime-internal-component-macro-48.0.12.crate"],
     crate = "wasmtime_internal_component_macro",
-    crate_root = "wasmtime-internal-component-macro-46.0.0.crate/src/lib.rs",
+    crate_root = "wasmtime-internal-component-macro-48.0.12.crate/src/lib.rs",
     edition = "2024",
     env = {
         "CARGO_BIN_NAME": "wasmtime_internal_component_macro",
         "CARGO_CRATE_NAME": "wasmtime_internal_component_macro",
-        "CARGO_MANIFEST_DIR": "wasmtime-internal-component-macro-46.0.0.crate",
+        "CARGO_MANIFEST_DIR": "wasmtime-internal-component-macro-48.0.12.crate",
         "CARGO_PKG_AUTHORS": "The Wasmtime Project Developers",
         "CARGO_PKG_DESCRIPTION": "INTERNAL: Macros for deriving component interface types from Rust types",
         "CARGO_PKG_HOMEPAGE": "",
         "CARGO_PKG_NAME": "wasmtime-internal-component-macro",
         "CARGO_PKG_README": "",
         "CARGO_PKG_REPOSITORY": "https://github.com/bytecodealliance/wasmtime",
-        "CARGO_PKG_RUST_VERSION": "1.94.0",
-        "CARGO_PKG_VERSION": "46.0.0",
-        "CARGO_PKG_VERSION_MAJOR": "46",
+        "CARGO_PKG_RUST_VERSION": "1.95.0",
+        "CARGO_PKG_VERSION": "48.0.12",
+        "CARGO_PKG_VERSION_MAJOR": "48",
         "CARGO_PKG_VERSION_MINOR": "0",
-        "CARGO_PKG_VERSION_PATCH": "0",
+        "CARGO_PKG_VERSION_PATCH": "12",
         "CARGO_PKG_VERSION_PRE": "",
-        "OUT_DIR": "$(location :wasmtime-internal-component-macro-46-build-script-run[out_dir])",
+        "OUT_DIR": "$(location :wasmtime-internal-component-macro-48-build-script-run[out_dir])",
     },
     features = [
         "async",
         "component-model-async",
     ],
     named_deps = {
-        "wasmtime_component_util": ":wasmtime-internal-component-util-46",
-        "wasmtime_wit_bindgen": ":wasmtime-internal-wit-bindgen-46",
+        "wasmtime_component_util": ":wasmtime-internal-component-util-48",
+        "wasmtime_wit_bindgen": ":wasmtime-internal-wit-bindgen-48",
     },
     proc_macro = True,
-    rustc_flags = ["@$(location :wasmtime-internal-component-macro-46-build-script-run[rustc_flags])"],
+    rustc_flags = ["@$(location :wasmtime-internal-component-macro-48-build-script-run[rustc_flags])"],
     visibility = [],
     deps = [
         ":anyhow-1",
         ":proc-macro2-1",
         ":quote-1",
         ":syn-2",
-        ":wit-parser-0.251",
+        ":wit-parser-0.254",
     ],
 )
 
 cargo.rust_binary(
-    name = "wasmtime-internal-component-macro-46-build-script-build",
-    srcs = [":wasmtime-internal-component-macro-46.0.0.crate"],
+    name = "wasmtime-internal-component-macro-48-build-script-build",
+    srcs = [":wasmtime-internal-component-macro-48.0.12.crate"],
     crate = "build_script_build",
-    crate_root = "wasmtime-internal-component-macro-46.0.0.crate/build.rs",
+    crate_root = "wasmtime-internal-component-macro-48.0.12.crate/build.rs",
     edition = "2024",
     env = {
         "CARGO_BIN_NAME": "build-script-build",
         "CARGO_CRATE_NAME": "build_script_build",
-        "CARGO_MANIFEST_DIR": "wasmtime-internal-component-macro-46.0.0.crate",
+        "CARGO_MANIFEST_DIR": "wasmtime-internal-component-macro-48.0.12.crate",
         "CARGO_PKG_AUTHORS": "The Wasmtime Project Developers",
         "CARGO_PKG_DESCRIPTION": "INTERNAL: Macros for deriving component interface types from Rust types",
         "CARGO_PKG_HOMEPAGE": "",
         "CARGO_PKG_NAME": "wasmtime-internal-component-macro",
         "CARGO_PKG_README": "",
         "CARGO_PKG_REPOSITORY": "https://github.com/bytecodealliance/wasmtime",
-        "CARGO_PKG_RUST_VERSION": "1.94.0",
-        "CARGO_PKG_VERSION": "46.0.0",
-        "CARGO_PKG_VERSION_MAJOR": "46",
+        "CARGO_PKG_RUST_VERSION": "1.95.0",
+        "CARGO_PKG_VERSION": "48.0.12",
+        "CARGO_PKG_VERSION_MAJOR": "48",
         "CARGO_PKG_VERSION_MINOR": "0",
-        "CARGO_PKG_VERSION_PATCH": "0",
+        "CARGO_PKG_VERSION_PATCH": "12",
         "CARGO_PKG_VERSION_PRE": "",
     },
     features = [
@@ -4892,58 +4817,58 @@ cargo.rust_binary(
 )
 
 buildscript_run(
-    name = "wasmtime-internal-component-macro-46-build-script-run",
+    name = "wasmtime-internal-component-macro-48-build-script-run",
     package_name = "wasmtime-internal-component-macro",
-    buildscript_rule = ":wasmtime-internal-component-macro-46-build-script-build",
+    buildscript_rule = ":wasmtime-internal-component-macro-48-build-script-build",
     env = {
         "CARGO_PKG_AUTHORS": "The Wasmtime Project Developers",
         "CARGO_PKG_DESCRIPTION": "INTERNAL: Macros for deriving component interface types from Rust types",
         "CARGO_PKG_HOMEPAGE": "",
         "CARGO_PKG_README": "",
         "CARGO_PKG_REPOSITORY": "https://github.com/bytecodealliance/wasmtime",
-        "CARGO_PKG_RUST_VERSION": "1.94.0",
-        "CARGO_PKG_VERSION_MAJOR": "46",
+        "CARGO_PKG_RUST_VERSION": "1.95.0",
+        "CARGO_PKG_VERSION_MAJOR": "48",
         "CARGO_PKG_VERSION_MINOR": "0",
-        "CARGO_PKG_VERSION_PATCH": "0",
+        "CARGO_PKG_VERSION_PATCH": "12",
         "CARGO_PKG_VERSION_PRE": "",
     },
     features = [
         "async",
         "component-model-async",
     ],
-    version = "46.0.0",
+    version = "48.0.12",
 )
 
 http_archive(
-    name = "wasmtime-internal-component-util-46.0.0.crate",
-    sha256 = "53b5e357002645964342b99a6fe8405cda7dd031f498927992c9d99d5012daa7",
-    strip_prefix = "wasmtime-internal-component-util-46.0.0",
-    urls = ["https://static.crates.io/crates/wasmtime-internal-component-util/46.0.0/download"],
+    name = "wasmtime-internal-component-util-48.0.12.crate",
+    sha256 = "287afba6e43c1140bad83f1099105828b803c5a92582ffffe6729c1b38f6dd5b",
+    strip_prefix = "wasmtime-internal-component-util-48.0.12",
+    urls = ["https://static.crates.io/crates/wasmtime-internal-component-util/48.0.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "wasmtime-internal-component-util-46",
-    srcs = [":wasmtime-internal-component-util-46.0.0.crate"],
+    name = "wasmtime-internal-component-util-48",
+    srcs = [":wasmtime-internal-component-util-48.0.12.crate"],
     crate = "wasmtime_internal_component_util",
-    crate_root = "wasmtime-internal-component-util-46.0.0.crate/src/lib.rs",
+    crate_root = "wasmtime-internal-component-util-48.0.12.crate/src/lib.rs",
     edition = "2024",
     visibility = [],
 )
 
 http_archive(
-    name = "wasmtime-internal-core-46.0.0.crate",
-    sha256 = "4f6ce74d60a8ed870548e7efa9710c54f982bbfcf80e5ee5eee8498318616483",
-    strip_prefix = "wasmtime-internal-core-46.0.0",
-    urls = ["https://static.crates.io/crates/wasmtime-internal-core/46.0.0/download"],
+    name = "wasmtime-internal-core-48.0.12.crate",
+    sha256 = "a2b1a3d30cbdf4f0a7acc07969f150d5d0a8e6bfe67a6a3e93a7f2fe40a33837",
+    strip_prefix = "wasmtime-internal-core-48.0.12",
+    urls = ["https://static.crates.io/crates/wasmtime-internal-core/48.0.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "wasmtime-internal-core-46",
-    srcs = [":wasmtime-internal-core-46.0.0.crate"],
+    name = "wasmtime-internal-core-48",
+    srcs = [":wasmtime-internal-core-48.0.12.crate"],
     crate = "wasmtime_internal_core",
-    crate_root = "wasmtime-internal-core-46.0.0.crate/src/lib.rs",
+    crate_root = "wasmtime-internal-core-48.0.12.crate/src/lib.rs",
     edition = "2024",
     features = [
         "anyhow",
@@ -4960,86 +4885,85 @@ cargo.rust_library(
 )
 
 http_archive(
-    name = "wasmtime-internal-cranelift-46.0.0.crate",
-    sha256 = "e24204583d847b7ce3d770f7a3456739d5d43f65c884cb47111dbe27b26ebbe6",
-    strip_prefix = "wasmtime-internal-cranelift-46.0.0",
-    urls = ["https://static.crates.io/crates/wasmtime-internal-cranelift/46.0.0/download"],
+    name = "wasmtime-internal-cranelift-48.0.12.crate",
+    sha256 = "10a9d4685eeca89e64472be1933c63baa4b88a8d79b5d7a671de229217b8724e",
+    strip_prefix = "wasmtime-internal-cranelift-48.0.12",
+    urls = ["https://static.crates.io/crates/wasmtime-internal-cranelift/48.0.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "wasmtime-internal-cranelift-46",
-    srcs = [":wasmtime-internal-cranelift-46.0.0.crate"],
+    name = "wasmtime-internal-cranelift-48",
+    srcs = [":wasmtime-internal-cranelift-48.0.12.crate"],
     crate = "wasmtime_internal_cranelift",
-    crate_root = "wasmtime-internal-cranelift-46.0.0.crate/src/lib.rs",
+    crate_root = "wasmtime-internal-cranelift-48.0.12.crate/src/lib.rs",
     edition = "2024",
     env = {
-        "OUT_DIR": "$(location :wasmtime-internal-cranelift-46-build-script-run[out_dir])",
+        "OUT_DIR": "$(location :wasmtime-internal-cranelift-48-build-script-run[out_dir])",
     },
     features = ["pulley"],
     named_deps = {
-        "wasmtime_core": ":wasmtime-internal-core-46",
-        "wasmtime_unwinder": ":wasmtime-internal-unwinder-46",
-        "wasmtime_versioned_export_macros": ":wasmtime-internal-versioned-export-macros-46",
+        "wasmtime_core": ":wasmtime-internal-core-48",
+        "wasmtime_unwinder": ":wasmtime-internal-unwinder-48",
+        "wasmtime_versioned_export_macros": ":wasmtime-internal-versioned-export-macros-48",
     },
-    rustc_flags = ["@$(location :wasmtime-internal-cranelift-46-build-script-run[rustc_flags])"],
+    rustc_flags = ["@$(location :wasmtime-internal-cranelift-48-build-script-run[rustc_flags])"],
     visibility = [],
     deps = [
-        ":cfg-if-1",
-        ":cranelift-codegen-0.133",
-        ":cranelift-control-0.133",
-        ":cranelift-entity-0.133",
-        ":cranelift-frontend-0.133",
-        ":cranelift-native-0.133",
+        ":cranelift-codegen-0.135",
+        ":cranelift-control-0.135",
+        ":cranelift-entity-0.135",
+        ":cranelift-frontend-0.135",
+        ":cranelift-native-0.135",
         ":gimli-0.33",
         ":itertools-0.14",
         ":log-0.4",
         ":object-0.39",
-        ":pulley-interpreter-46",
+        ":pulley-interpreter-48",
         ":smallvec-1",
         ":target-lexicon-0.13",
         ":thiserror-2",
-        ":wasmparser-0.251",
-        ":wasmtime-environ-46",
+        ":wasmparser-0.254",
+        ":wasmtime-environ-48",
     ],
 )
 
 cargo.rust_binary(
-    name = "wasmtime-internal-cranelift-46-build-script-build",
-    srcs = [":wasmtime-internal-cranelift-46.0.0.crate"],
+    name = "wasmtime-internal-cranelift-48-build-script-build",
+    srcs = [":wasmtime-internal-cranelift-48.0.12.crate"],
     crate = "build_script_build",
-    crate_root = "wasmtime-internal-cranelift-46.0.0.crate/build.rs",
+    crate_root = "wasmtime-internal-cranelift-48.0.12.crate/build.rs",
     edition = "2024",
     features = ["pulley"],
     visibility = [],
 )
 
 buildscript_run(
-    name = "wasmtime-internal-cranelift-46-build-script-run",
+    name = "wasmtime-internal-cranelift-48-build-script-run",
     package_name = "wasmtime-internal-cranelift",
-    buildscript_rule = ":wasmtime-internal-cranelift-46-build-script-build",
+    buildscript_rule = ":wasmtime-internal-cranelift-48-build-script-build",
     features = ["pulley"],
-    version = "46.0.0",
+    version = "48.0.12",
 )
 
 http_archive(
-    name = "wasmtime-internal-fiber-46.0.0.crate",
-    sha256 = "ecaeb13bf3eb94a02e32ea3842c8fda3ea6897c299745100c1230b65769d2d91",
-    strip_prefix = "wasmtime-internal-fiber-46.0.0",
+    name = "wasmtime-internal-fiber-48.0.12.crate",
+    sha256 = "3a9b7ecf55cefcc201634df0f614bf95675663f96ae7474ab94e6a2fe370e66b",
+    strip_prefix = "wasmtime-internal-fiber-48.0.12",
     sub_targets = ["src/windows.c"],
-    urls = ["https://static.crates.io/crates/wasmtime-internal-fiber/46.0.0/download"],
+    urls = ["https://static.crates.io/crates/wasmtime-internal-fiber/48.0.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "wasmtime-internal-fiber-46",
-    srcs = [":wasmtime-internal-fiber-46.0.0.crate"],
+    name = "wasmtime-internal-fiber-48",
+    srcs = [":wasmtime-internal-fiber-48.0.12.crate"],
     crate = "wasmtime_internal_fiber",
-    crate_root = "wasmtime-internal-fiber-46.0.0.crate/src/lib.rs",
+    crate_root = "wasmtime-internal-fiber-48.0.12.crate/src/lib.rs",
     edition = "2024",
     features = ["std"],
     named_deps = {
-        "wasmtime_versioned_export_macros": ":wasmtime-internal-versioned-export-macros-46",
+        "wasmtime_versioned_export_macros": ":wasmtime-internal-versioned-export-macros-48",
     },
     platform = {
         "linux-arm64": dict(
@@ -5068,48 +4992,45 @@ cargo.rust_library(
         ),
         "windows-gnu": dict(
             deps = [
-                ":wasmtime-internal-fiber-46-windows",
+                ":wasmtime-internal-fiber-48-windows",
                 ":windows-sys-0.61",
             ],
         ),
         "windows-msvc": dict(
             deps = [
-                ":wasmtime-internal-fiber-46-windows",
+                ":wasmtime-internal-fiber-48-windows",
                 ":windows-sys-0.61",
             ],
         ),
     },
     visibility = [],
-    deps = [
-        ":cfg-if-1",
-        ":wasmtime-environ-46",
-    ],
+    deps = [":wasmtime-environ-48"],
 )
 
 third_party_rust.cxx_library(
-    name = "wasmtime-internal-fiber-46-windows",
-    srcs = [":wasmtime-internal-fiber-46.0.0.crate[src/windows.c]"],
+    name = "wasmtime-internal-fiber-48-windows",
+    srcs = [":wasmtime-internal-fiber-48.0.12.crate[src/windows.c]"],
     headers = [],
-    compiler_flags = ["-DVERSIONED_SUFFIX=_46_0_0"],
+    compiler_flags = ["-DVERSIONED_SUFFIX=_48_0_12"],
     visibility = [],
 )
 
 http_archive(
-    name = "wasmtime-internal-jit-icache-coherence-46.0.0.crate",
-    sha256 = "0bba33d9d951a9a974a866e80c864a9a46b28086e369582e0caa78e14a9f29e4",
-    strip_prefix = "wasmtime-internal-jit-icache-coherence-46.0.0",
-    urls = ["https://static.crates.io/crates/wasmtime-internal-jit-icache-coherence/46.0.0/download"],
+    name = "wasmtime-internal-jit-icache-coherence-48.0.12.crate",
+    sha256 = "5c614317b1f7b479997e0218858f1e8d4eac06cd268e67ea8eca41e97a3e83bd",
+    strip_prefix = "wasmtime-internal-jit-icache-coherence-48.0.12",
+    urls = ["https://static.crates.io/crates/wasmtime-internal-jit-icache-coherence/48.0.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "wasmtime-internal-jit-icache-coherence-46",
-    srcs = [":wasmtime-internal-jit-icache-coherence-46.0.0.crate"],
+    name = "wasmtime-internal-jit-icache-coherence-48",
+    srcs = [":wasmtime-internal-jit-icache-coherence-48.0.12.crate"],
     crate = "wasmtime_internal_jit_icache_coherence",
-    crate_root = "wasmtime-internal-jit-icache-coherence-46.0.0.crate/src/lib.rs",
+    crate_root = "wasmtime-internal-jit-icache-coherence-48.0.12.crate/src/lib.rs",
     edition = "2024",
     named_deps = {
-        "wasmtime_core": ":wasmtime-internal-core-46",
+        "wasmtime_core": ":wasmtime-internal-core-48",
     },
     platform = {
         "linux-arm64": dict(
@@ -5132,22 +5053,21 @@ cargo.rust_library(
         ),
     },
     visibility = [],
-    deps = [":cfg-if-1"],
 )
 
 http_archive(
-    name = "wasmtime-internal-unwinder-46.0.0.crate",
-    sha256 = "695063a19bac17895f95c0c0f2f9544e85a277763cd77b5778f0cce6a971073e",
-    strip_prefix = "wasmtime-internal-unwinder-46.0.0",
-    urls = ["https://static.crates.io/crates/wasmtime-internal-unwinder/46.0.0/download"],
+    name = "wasmtime-internal-unwinder-48.0.12.crate",
+    sha256 = "46f232a76e5517fc321ecc04732231ee15619c14e6a4b4d39af5bfb5d1527757",
+    strip_prefix = "wasmtime-internal-unwinder-48.0.12",
+    urls = ["https://static.crates.io/crates/wasmtime-internal-unwinder/48.0.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "wasmtime-internal-unwinder-46",
-    srcs = [":wasmtime-internal-unwinder-46.0.0.crate"],
+    name = "wasmtime-internal-unwinder-48",
+    srcs = [":wasmtime-internal-unwinder-48.0.12.crate"],
     crate = "wasmtime_internal_unwinder",
-    crate_root = "wasmtime-internal-unwinder-46.0.0.crate/src/lib.rs",
+    crate_root = "wasmtime-internal-unwinder-48.0.12.crate/src/lib.rs",
     edition = "2024",
     features = [
         "cranelift",
@@ -5155,43 +5075,42 @@ cargo.rust_library(
     ],
     visibility = [],
     deps = [
-        ":cfg-if-1",
-        ":cranelift-codegen-0.133",
+        ":cranelift-codegen-0.135",
         ":log-0.4",
         ":object-0.39",
-        ":wasmtime-environ-46",
+        ":wasmtime-environ-48",
     ],
 )
 
 http_archive(
-    name = "wasmtime-internal-versioned-export-macros-46.0.0.crate",
-    sha256 = "cc77f7513209b76e8f4772af640819f47fca3a5425b4417ef9c20b888334063c",
-    strip_prefix = "wasmtime-internal-versioned-export-macros-46.0.0",
-    urls = ["https://static.crates.io/crates/wasmtime-internal-versioned-export-macros/46.0.0/download"],
+    name = "wasmtime-internal-versioned-export-macros-48.0.12.crate",
+    sha256 = "a47e96ac563248b3e004bdcf3594e5d579833f34a8fc70f06e84e1749bef47cd",
+    strip_prefix = "wasmtime-internal-versioned-export-macros-48.0.12",
+    urls = ["https://static.crates.io/crates/wasmtime-internal-versioned-export-macros/48.0.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "wasmtime-internal-versioned-export-macros-46",
-    srcs = [":wasmtime-internal-versioned-export-macros-46.0.0.crate"],
+    name = "wasmtime-internal-versioned-export-macros-48",
+    srcs = [":wasmtime-internal-versioned-export-macros-48.0.12.crate"],
     crate = "wasmtime_internal_versioned_export_macros",
-    crate_root = "wasmtime-internal-versioned-export-macros-46.0.0.crate/src/lib.rs",
+    crate_root = "wasmtime-internal-versioned-export-macros-48.0.12.crate/src/lib.rs",
     edition = "2024",
     env = {
         "CARGO_BIN_NAME": "wasmtime_internal_versioned_export_macros",
         "CARGO_CRATE_NAME": "wasmtime_internal_versioned_export_macros",
-        "CARGO_MANIFEST_DIR": "wasmtime-internal-versioned-export-macros-46.0.0.crate",
+        "CARGO_MANIFEST_DIR": "wasmtime-internal-versioned-export-macros-48.0.12.crate",
         "CARGO_PKG_AUTHORS": "The Wasmtime Project Developers",
         "CARGO_PKG_DESCRIPTION": "INTERNAL: Macros for defining versioned exports in Wasmtime",
         "CARGO_PKG_HOMEPAGE": "",
         "CARGO_PKG_NAME": "wasmtime-internal-versioned-export-macros",
         "CARGO_PKG_README": "",
         "CARGO_PKG_REPOSITORY": "https://github.com/bytecodealliance/wasmtime",
-        "CARGO_PKG_RUST_VERSION": "1.94.0",
-        "CARGO_PKG_VERSION": "46.0.0",
-        "CARGO_PKG_VERSION_MAJOR": "46",
+        "CARGO_PKG_RUST_VERSION": "1.95.0",
+        "CARGO_PKG_VERSION": "48.0.12",
+        "CARGO_PKG_VERSION_MAJOR": "48",
         "CARGO_PKG_VERSION_MINOR": "0",
-        "CARGO_PKG_VERSION_PATCH": "0",
+        "CARGO_PKG_VERSION_PATCH": "12",
         "CARGO_PKG_VERSION_PRE": "",
     },
     proc_macro = True,
@@ -5204,18 +5123,18 @@ cargo.rust_library(
 )
 
 http_archive(
-    name = "wasmtime-internal-wit-bindgen-46.0.0.crate",
-    sha256 = "e859103d8336304b8beebbf89a620c2f53a118fd5fbce41bc572cf4bacc8111d",
-    strip_prefix = "wasmtime-internal-wit-bindgen-46.0.0",
-    urls = ["https://static.crates.io/crates/wasmtime-internal-wit-bindgen/46.0.0/download"],
+    name = "wasmtime-internal-wit-bindgen-48.0.12.crate",
+    sha256 = "3616eeea24aaab2d64dab0855627a71aed64f8748d7321b4f844d032f4fc1db7",
+    strip_prefix = "wasmtime-internal-wit-bindgen-48.0.12",
+    urls = ["https://static.crates.io/crates/wasmtime-internal-wit-bindgen/48.0.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "wasmtime-internal-wit-bindgen-46",
-    srcs = [":wasmtime-internal-wit-bindgen-46.0.0.crate"],
+    name = "wasmtime-internal-wit-bindgen-48",
+    srcs = [":wasmtime-internal-wit-bindgen-48.0.12.crate"],
     crate = "wasmtime_internal_wit_bindgen",
-    crate_root = "wasmtime-internal-wit-bindgen-46.0.0.crate/src/lib.rs",
+    crate_root = "wasmtime-internal-wit-bindgen-48.0.12.crate/src/lib.rs",
     edition = "2024",
     features = [
         "async",
@@ -5227,76 +5146,92 @@ cargo.rust_library(
         ":bitflags-2",
         ":heck-0.5",
         ":indexmap-2",
-        ":wit-parser-0.251",
+        ":wit-component-0.254",
+        ":wit-parser-0.254",
     ],
 )
 
 alias(
     name = "wasmtime-wasi",
-    actual = ":wasmtime-wasi-46",
+    actual = ":wasmtime-wasi-48",
     visibility = ["PUBLIC"],
 )
 
 http_archive(
-    name = "wasmtime-wasi-46.0.0.crate",
-    sha256 = "093c67243785465fdab0cb8bfada4a1171a543dfc22b392201c77d8086367b58",
-    strip_prefix = "wasmtime-wasi-46.0.0",
-    urls = ["https://static.crates.io/crates/wasmtime-wasi/46.0.0/download"],
+    name = "wasmtime-wasi-48.0.12.crate",
+    sha256 = "94f73fb6cc4cdd1458d36b7e9bffde01e39863991faddf38e18f019ff2f8efad",
+    strip_prefix = "wasmtime-wasi-48.0.12",
+    urls = ["https://static.crates.io/crates/wasmtime-wasi/48.0.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "wasmtime-wasi-46",
-    srcs = [":wasmtime-wasi-46.0.0.crate"],
+    name = "wasmtime-wasi-48",
+    srcs = [":wasmtime-wasi-48.0.12.crate"],
     crate = "wasmtime_wasi",
-    crate_root = "wasmtime-wasi-46.0.0.crate/src/lib.rs",
+    crate_root = "wasmtime-wasi-48.0.12.crate/src/lib.rs",
     edition = "2024",
     env = {
         "CARGO_BIN_NAME": "wasmtime_wasi",
         "CARGO_CRATE_NAME": "wasmtime_wasi",
-        "CARGO_MANIFEST_DIR": "wasmtime-wasi-46.0.0.crate",
+        "CARGO_MANIFEST_DIR": "wasmtime-wasi-48.0.12.crate",
         "CARGO_PKG_AUTHORS": "The Wasmtime Project Developers",
         "CARGO_PKG_DESCRIPTION": "WASI implementation in Rust",
         "CARGO_PKG_HOMEPAGE": "",
         "CARGO_PKG_NAME": "wasmtime-wasi",
         "CARGO_PKG_README": "README.md",
         "CARGO_PKG_REPOSITORY": "https://github.com/bytecodealliance/wasmtime",
-        "CARGO_PKG_RUST_VERSION": "1.94.0",
-        "CARGO_PKG_VERSION": "46.0.0",
-        "CARGO_PKG_VERSION_MAJOR": "46",
+        "CARGO_PKG_RUST_VERSION": "1.95.0",
+        "CARGO_PKG_VERSION": "48.0.12",
+        "CARGO_PKG_VERSION_MAJOR": "48",
         "CARGO_PKG_VERSION_MINOR": "0",
-        "CARGO_PKG_VERSION_PATCH": "0",
+        "CARGO_PKG_VERSION_PATCH": "12",
         "CARGO_PKG_VERSION_PRE": "",
     },
     features = [
         "p2",
         "p3",
     ],
+    named_deps = {
+        "public_cap_primitives": ":cap-primitives-4",
+    },
     platform = {
         "linux-arm64": dict(
-            deps = [":rustix-1"],
+            deps = [
+                ":rustix-1",
+                ":rustix-linux-procfs-0.1",
+            ],
         ),
         "linux-x86_64": dict(
-            deps = [":rustix-1"],
+            deps = [
+                ":rustix-1",
+                ":rustix-linux-procfs-0.1",
+            ],
         ),
         "macos": dict(
-            deps = [":rustix-1"],
+            deps = [
+                ":rustix-1",
+                ":rustix-linux-procfs-0.1",
+            ],
         ),
         "macos-arm64": dict(
-            deps = [":rustix-1"],
+            deps = [
+                ":rustix-1",
+                ":rustix-linux-procfs-0.1",
+            ],
         ),
         "windows-gnu": dict(
             deps = [
-                ":io-extras-0.18",
                 ":rustix-1",
                 ":windows-sys-0.61",
+                ":winx-0.36",
             ],
         ),
         "windows-msvc": dict(
             deps = [
-                ":io-extras-0.18",
                 ":rustix-1",
                 ":windows-sys-0.61",
+                ":winx-0.36",
             ],
         ),
     },
@@ -5305,58 +5240,52 @@ cargo.rust_library(
         ":async-trait-0.1",
         ":bitflags-2",
         ":bytes-1",
-        ":cap-fs-ext-3",
-        ":cap-net-ext-3",
-        ":cap-std-3",
-        ":cap-time-ext-3",
-        ":cfg-if-1",
         ":futures-0.3",
-        ":io-lifetimes-2",
         ":rand-0.10",
         ":thiserror-2",
         ":tokio-1",
         ":tracing-0.1",
         ":url-2",
-        ":wasmtime-46",
-        ":wasmtime-wasi-io-46",
+        ":wasmtime-48",
+        ":wasmtime-wasi-io-48",
     ],
 )
 
 alias(
     name = "wasmtime-wasi-http",
-    actual = ":wasmtime-wasi-http-46",
+    actual = ":wasmtime-wasi-http-48",
     visibility = ["PUBLIC"],
 )
 
 http_archive(
-    name = "wasmtime-wasi-http-46.0.0.crate",
-    sha256 = "357b734a727b95c9117d78b3ad17abea5e6208e2af545160dfc462b0c342fa94",
-    strip_prefix = "wasmtime-wasi-http-46.0.0",
-    urls = ["https://static.crates.io/crates/wasmtime-wasi-http/46.0.0/download"],
+    name = "wasmtime-wasi-http-48.0.12.crate",
+    sha256 = "300c784f8e1efc64eba852a928f204042290c4c9e334352c6e0ca9f14073ccda",
+    strip_prefix = "wasmtime-wasi-http-48.0.12",
+    urls = ["https://static.crates.io/crates/wasmtime-wasi-http/48.0.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "wasmtime-wasi-http-46",
-    srcs = [":wasmtime-wasi-http-46.0.0.crate"],
+    name = "wasmtime-wasi-http-48",
+    srcs = [":wasmtime-wasi-http-48.0.12.crate"],
     crate = "wasmtime_wasi_http",
-    crate_root = "wasmtime-wasi-http-46.0.0.crate/src/lib.rs",
+    crate_root = "wasmtime-wasi-http-48.0.12.crate/src/lib.rs",
     edition = "2024",
     env = {
         "CARGO_BIN_NAME": "wasmtime_wasi_http",
         "CARGO_CRATE_NAME": "wasmtime_wasi_http",
-        "CARGO_MANIFEST_DIR": "wasmtime-wasi-http-46.0.0.crate",
+        "CARGO_MANIFEST_DIR": "wasmtime-wasi-http-48.0.12.crate",
         "CARGO_PKG_AUTHORS": "The Wasmtime Project Developers",
         "CARGO_PKG_DESCRIPTION": "Experimental HTTP library for WebAssembly in Wasmtime",
         "CARGO_PKG_HOMEPAGE": "",
         "CARGO_PKG_NAME": "wasmtime-wasi-http",
         "CARGO_PKG_README": "",
         "CARGO_PKG_REPOSITORY": "https://github.com/bytecodealliance/wasmtime",
-        "CARGO_PKG_RUST_VERSION": "1.94.0",
-        "CARGO_PKG_VERSION": "46.0.0",
-        "CARGO_PKG_VERSION_MAJOR": "46",
+        "CARGO_PKG_RUST_VERSION": "1.95.0",
+        "CARGO_PKG_VERSION": "48.0.12",
+        "CARGO_PKG_VERSION_MAJOR": "48",
         "CARGO_PKG_VERSION_MINOR": "0",
-        "CARGO_PKG_VERSION_PATCH": "0",
+        "CARGO_PKG_VERSION_PATCH": "12",
         "CARGO_PKG_VERSION_PRE": "",
     },
     features = ["p3"],
@@ -5369,44 +5298,45 @@ cargo.rust_library(
         ":http-body-1",
         ":http-body-util-0.1",
         ":hyper-1",
+        ":pin-project-lite-0.2",
         ":tokio-1",
         ":tokio-util-0.7",
         ":tracing-0.1",
-        ":wasmtime-46",
-        ":wasmtime-wasi-46",
-        ":wasmtime-wasi-io-46",
+        ":wasmtime-48",
+        ":wasmtime-wasi-48",
+        ":wasmtime-wasi-io-48",
     ],
 )
 
 http_archive(
-    name = "wasmtime-wasi-io-46.0.0.crate",
-    sha256 = "95db6ca70bd5b7aab6b0297419ccbdb88682e12cc37764c757f58e917da650b9",
-    strip_prefix = "wasmtime-wasi-io-46.0.0",
-    urls = ["https://static.crates.io/crates/wasmtime-wasi-io/46.0.0/download"],
+    name = "wasmtime-wasi-io-48.0.12.crate",
+    sha256 = "010bebd7ddafaae18778ae1883dfe514d02b6de9dde0dc68a0ef04ad8539cdc4",
+    strip_prefix = "wasmtime-wasi-io-48.0.12",
+    urls = ["https://static.crates.io/crates/wasmtime-wasi-io/48.0.12/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "wasmtime-wasi-io-46",
-    srcs = [":wasmtime-wasi-io-46.0.0.crate"],
+    name = "wasmtime-wasi-io-48",
+    srcs = [":wasmtime-wasi-io-48.0.12.crate"],
     crate = "wasmtime_wasi_io",
-    crate_root = "wasmtime-wasi-io-46.0.0.crate/src/lib.rs",
+    crate_root = "wasmtime-wasi-io-48.0.12.crate/src/lib.rs",
     edition = "2024",
     env = {
         "CARGO_BIN_NAME": "wasmtime_wasi_io",
         "CARGO_CRATE_NAME": "wasmtime_wasi_io",
-        "CARGO_MANIFEST_DIR": "wasmtime-wasi-io-46.0.0.crate",
+        "CARGO_MANIFEST_DIR": "wasmtime-wasi-io-48.0.12.crate",
         "CARGO_PKG_AUTHORS": "The Wasmtime Project Developers",
         "CARGO_PKG_DESCRIPTION": "wasi-io common traits to be shared among other wasi implementations",
         "CARGO_PKG_HOMEPAGE": "",
         "CARGO_PKG_NAME": "wasmtime-wasi-io",
         "CARGO_PKG_README": "",
         "CARGO_PKG_REPOSITORY": "https://github.com/bytecodealliance/wasmtime",
-        "CARGO_PKG_RUST_VERSION": "1.94.0",
-        "CARGO_PKG_VERSION": "46.0.0",
-        "CARGO_PKG_VERSION_MAJOR": "46",
+        "CARGO_PKG_RUST_VERSION": "1.95.0",
+        "CARGO_PKG_VERSION": "48.0.12",
+        "CARGO_PKG_VERSION_MAJOR": "48",
         "CARGO_PKG_VERSION_MINOR": "0",
-        "CARGO_PKG_VERSION_PATCH": "0",
+        "CARGO_PKG_VERSION_PATCH": "12",
         "CARGO_PKG_VERSION_PRE": "",
     },
     features = ["std"],
@@ -5416,7 +5346,7 @@ cargo.rust_library(
         ":bytes-1",
         ":futures-0.3",
         ":tracing-0.1",
-        ":wasmtime-46",
+        ":wasmtime-48",
     ],
 )
 
@@ -5439,80 +5369,6 @@ cargo.rust_library(
 )
 
 http_archive(
-    name = "windows-core-0.62.2.crate",
-    sha256 = "b8e83a14d34d0623b51dce9581199302a221863196a1dde71a7663a4c2be9deb",
-    strip_prefix = "windows-core-0.62.2",
-    urls = ["https://static.crates.io/crates/windows-core/0.62.2/download"],
-    visibility = [],
-)
-
-cargo.rust_library(
-    name = "windows-core-0.62",
-    srcs = [":windows-core-0.62.2.crate"],
-    crate = "windows_core",
-    crate_root = "windows-core-0.62.2.crate/src/lib.rs",
-    edition = "2021",
-    features = [
-        "default",
-        "std",
-    ],
-    visibility = [],
-    deps = [
-        ":windows-implement-0.60",
-        ":windows-interface-0.59",
-        ":windows-link-0.2",
-        ":windows-result-0.4",
-        ":windows-strings-0.5",
-    ],
-)
-
-http_archive(
-    name = "windows-implement-0.60.2.crate",
-    sha256 = "053e2e040ab57b9dc951b72c264860db7eb3b0200ba345b4e4c3b14f67855ddf",
-    strip_prefix = "windows-implement-0.60.2",
-    urls = ["https://static.crates.io/crates/windows-implement/0.60.2/download"],
-    visibility = [],
-)
-
-cargo.rust_library(
-    name = "windows-implement-0.60",
-    srcs = [":windows-implement-0.60.2.crate"],
-    crate = "windows_implement",
-    crate_root = "windows-implement-0.60.2.crate/src/lib.rs",
-    edition = "2021",
-    proc_macro = True,
-    visibility = [],
-    deps = [
-        ":proc-macro2-1",
-        ":quote-1",
-        ":syn-2",
-    ],
-)
-
-http_archive(
-    name = "windows-interface-0.59.3.crate",
-    sha256 = "3f316c4a2570ba26bbec722032c4099d8c8bc095efccdc15688708623367e358",
-    strip_prefix = "windows-interface-0.59.3",
-    urls = ["https://static.crates.io/crates/windows-interface/0.59.3/download"],
-    visibility = [],
-)
-
-cargo.rust_library(
-    name = "windows-interface-0.59",
-    srcs = [":windows-interface-0.59.3.crate"],
-    crate = "windows_interface",
-    crate_root = "windows-interface-0.59.3.crate/src/lib.rs",
-    edition = "2021",
-    proc_macro = True,
-    visibility = [],
-    deps = [
-        ":proc-macro2-1",
-        ":quote-1",
-        ":syn-2",
-    ],
-)
-
-http_archive(
     name = "windows-link-0.2.1.crate",
     sha256 = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5",
     strip_prefix = "windows-link-0.2.1",
@@ -5530,44 +5386,6 @@ cargo.rust_library(
 )
 
 http_archive(
-    name = "windows-result-0.4.1.crate",
-    sha256 = "7781fa89eaf60850ac3d2da7af8e5242a5ea78d1a11c49bf2910bb5a73853eb5",
-    strip_prefix = "windows-result-0.4.1",
-    urls = ["https://static.crates.io/crates/windows-result/0.4.1/download"],
-    visibility = [],
-)
-
-cargo.rust_library(
-    name = "windows-result-0.4",
-    srcs = [":windows-result-0.4.1.crate"],
-    crate = "windows_result",
-    crate_root = "windows-result-0.4.1.crate/src/lib.rs",
-    edition = "2021",
-    features = ["std"],
-    visibility = [],
-    deps = [":windows-link-0.2"],
-)
-
-http_archive(
-    name = "windows-strings-0.5.1.crate",
-    sha256 = "7837d08f69c77cf6b07689544538e017c1bfcf57e34b4c0ff58e6c2cd3b37091",
-    strip_prefix = "windows-strings-0.5.1",
-    urls = ["https://static.crates.io/crates/windows-strings/0.5.1/download"],
-    visibility = [],
-)
-
-cargo.rust_library(
-    name = "windows-strings-0.5",
-    srcs = [":windows-strings-0.5.1.crate"],
-    crate = "windows_strings",
-    crate_root = "windows-strings-0.5.1.crate/src/lib.rs",
-    edition = "2021",
-    features = ["std"],
-    visibility = [],
-    deps = [":windows-link-0.2"],
-)
-
-http_archive(
     name = "windows-sys-0.59.0.crate",
     sha256 = "1e38bc4d79ed67fd075bcc251a1c39b32a1776bbe92e5bef1f0bf1f8c531853b",
     strip_prefix = "windows-sys-0.59.0",
@@ -5582,26 +5400,16 @@ cargo.rust_library(
     crate_root = "windows-sys-0.59.0.crate/src/lib.rs",
     edition = "2021",
     features = [
-        "Wdk",
-        "Wdk_Foundation",
-        "Wdk_Storage",
-        "Wdk_Storage_FileSystem",
         "Win32",
         "Win32_Foundation",
-        "Win32_Networking",
-        "Win32_Networking_WinSock",
-        "Win32_Security",
         "Win32_Storage",
         "Win32_Storage_FileSystem",
         "Win32_System",
-        "Win32_System_Console",
         "Win32_System_IO",
         "Win32_System_Ioctl",
-        "Win32_System_Kernel",
         "Win32_System_LibraryLoader",
         "Win32_System_Performance",
         "Win32_System_SystemServices",
-        "Win32_System_WindowsProgramming",
         "default",
     ],
     visibility = [],
@@ -5641,8 +5449,10 @@ cargo.rust_library(
         "Win32_System_Diagnostics",
         "Win32_System_Diagnostics_Debug",
         "Win32_System_IO",
+        "Win32_System_Ioctl",
         "Win32_System_Kernel",
         "Win32_System_Memory",
+        "Win32_System_Performance",
         "Win32_System_Pipes",
         "Win32_System_SystemInformation",
         "Win32_System_SystemServices",
@@ -6153,6 +5963,53 @@ cargo.rust_library(
 )
 
 http_archive(
+    name = "wit-component-0.254.2.crate",
+    sha256 = "1c96b3cea6838dbea55173baa56991fcb087896c321b0a770db201e5a0bd3506",
+    strip_prefix = "wit-component-0.254.2",
+    urls = ["https://static.crates.io/crates/wit-component/0.254.2/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "wit-component-0.254",
+    srcs = [":wit-component-0.254.2.crate"],
+    crate = "wit_component",
+    crate_root = "wit-component-0.254.2.crate/src/lib.rs",
+    edition = "2024",
+    env = {
+        "CARGO_BIN_NAME": "wit_component",
+        "CARGO_CRATE_NAME": "wit_component",
+        "CARGO_MANIFEST_DIR": "wit-component-0.254.2.crate",
+        "CARGO_PKG_AUTHORS": "Peter Huene <peter@huene.dev>",
+        "CARGO_PKG_DESCRIPTION": "Tooling for working with `*.wit` and component files together.\n",
+        "CARGO_PKG_HOMEPAGE": "https://github.com/bytecodealliance/wasm-tools/tree/main/crates/wit-component",
+        "CARGO_PKG_NAME": "wit-component",
+        "CARGO_PKG_README": "README.md",
+        "CARGO_PKG_REPOSITORY": "https://github.com/bytecodealliance/wasm-tools/tree/main/crates/wit-component",
+        "CARGO_PKG_RUST_VERSION": "1.85.0",
+        "CARGO_PKG_VERSION": "0.254.2",
+        "CARGO_PKG_VERSION_MAJOR": "0",
+        "CARGO_PKG_VERSION_MINOR": "254",
+        "CARGO_PKG_VERSION_PATCH": "2",
+        "CARGO_PKG_VERSION_PRE": "",
+    },
+    visibility = [],
+    deps = [
+        ":anyhow-1",
+        ":bitflags-2",
+        ":indexmap-2",
+        ":log-0.4",
+        ":serde-1",
+        ":serde_derive-1",
+        ":serde_json-1",
+        ":wasm-encoder-0.254",
+        ":wasm-metadata-0.254",
+        ":wasmparser-0.254",
+        ":wit-parser-0.254",
+    ],
+)
+
+http_archive(
     name = "wit-parser-0.251.0.crate",
     sha256 = "e960732e824fab95099971a09e638979347c94ca48568d3c854c945729196947",
     strip_prefix = "wit-parser-0.251.0",
@@ -6186,6 +6043,43 @@ cargo.rust_library(
         ":serde_json-1",
         ":unicode-xid-0.2",
         ":wasmparser-0.251",
+    ],
+)
+
+http_archive(
+    name = "wit-parser-0.254.2.crate",
+    sha256 = "22672d61bfb9df46a16b46ce38522293aee1cc4749fc84a3464ce4083b3d5fd6",
+    strip_prefix = "wit-parser-0.254.2",
+    urls = ["https://static.crates.io/crates/wit-parser/0.254.2/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "wit-parser-0.254",
+    srcs = [":wit-parser-0.254.2.crate"],
+    crate = "wit_parser",
+    crate_root = "wit-parser-0.254.2.crate/src/lib.rs",
+    edition = "2024",
+    features = [
+        "decoding",
+        "default",
+        "serde",
+        "serde_json",
+        "std",
+    ],
+    visibility = [],
+    deps = [
+        ":anyhow-1",
+        ":hashbrown-0.17",
+        ":id-arena-2",
+        ":indexmap-2",
+        ":log-0.4",
+        ":semver-1",
+        ":serde-1",
+        ":serde_derive-1",
+        ":serde_json-1",
+        ":unicode-ident-1",
+        ":wasmparser-0.254",
     ],
 )
 

@@ -7,5 +7,5 @@ buildscript.run = false
 name = "windows"
 srcs = ["src/windows.c"]
 compiler_flags = [
-    "-DVERSIONED_SUFFIX=_46_0_0",
+    "-DVERSIONED_SUFFIX=_48_0_12",
 ]
