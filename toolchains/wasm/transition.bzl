@@ -4,7 +4,7 @@ _WASM_REFS = {
     "cpu": "config//cpu/constraints:cpu",
     "os": "config//os/constraints:os",
     "wasm32": "wasmono//wasm/constraints:wasm32",
-    "wasi": "config//os/constraints:wasi",
+    "wasi": "config//os/constraints:os[wasi]",
 }
 
 _WASI_VERSION_REFS = dict(_WASM_REFS)
