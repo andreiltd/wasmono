@@ -310,7 +310,7 @@ system_python_bootstrap_toolchain(name = "python_bootstrap", visibility = ["PUBL
 system_rust_toolchain(
     name = "rust",
     default_edition = "2024",
-    rustc_target_triple = _DEFAULT_TRIPLE,
+    target_triple = _DEFAULT_TRIPLE,
     visibility = ["PUBLIC"],
 )
 
@@ -334,7 +334,7 @@ platform(
     name = "wasm32_wasi",
     constraint_values = [
         "wasmono//wasm/constraints:wasm32",
-        "config//os/constraints:wasi",
+        "config//os/constraints:os[wasi]",
     ],
 )
 ```

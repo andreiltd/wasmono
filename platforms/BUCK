@@ -5,7 +5,7 @@ platform(
     name = "wasm32_wasi",
     constraint_values = [
         "wasmono//wasm/constraints:wasm32",
-        "config//os/constraints:wasi",
+        "config//os/constraints:os[wasi]",
     ],
 )
 

@@ -42,6 +42,7 @@ load(
     "CCompilerInfo",
     "CxxCompilerInfo",
     "CxxInternalTools",
+    "HeaderMode",
     "LinkerInfo",
     "LinkerType",
     "ShlibInterfacesMode",
@@ -49,15 +50,11 @@ load(
     "cxx_toolchain_infos",
 )
 load(
-    "@prelude//cxx:headers.bzl",
-    "HeaderMode",
-)
-load(
     "@prelude//cxx:linker.bzl",
     "is_pdb_generated",
 )
 load(
-    "@prelude//linking:link_info.bzl",
+    "@prelude//linking:types.bzl",
     "LinkStyle",
 )
 load(
